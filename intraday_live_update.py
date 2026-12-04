@@ -48,6 +48,8 @@ REPO_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(REPO_DIR, 'data')
 INTRADAY_JSON = os.path.join(DATA_DIR, 'intraday_min.json')
 INTRADAY_JS   = os.path.join(DATA_DIR, 'intraday_min.js')
+SHAPE_LIVE_JSON = os.path.join(DATA_DIR, 'shape_live.json')
+SHAPE_LIVE_JS   = os.path.join(DATA_DIR, 'shape_live.js')
 HTML_PATH     = os.path.join(REPO_DIR, 'index.html')
 SNAPSHOT_PATH = os.path.join(DATA_DIR, 'snapshot.js')
 
@@ -271,6 +273,57 @@ def compute_and_push():
     # 4. 写 JSON 文件（原子写 + 与 EOD 统一 indent=2 口径）
     atomic_write_json(INTRADAY_JSON, intraday_data)
     atomic_write_js(INTRADAY_JS, 'INTRADAY_MIN', intraday_data)
+
+    # ---- 4c. 盘中实时「日内成交额分布」(shape_live) ----
+    # 与 EOD 的 shape 口径一致：5 分钟桶的累计成交额占比；差别只在分母——
+    # 盘中用「截至当前时点的当日累计成交额」，故最右一根恒为 100%；收盘后 EOD 用全天总额定稿。
+    # 单独落 data/shape_live.*，不改写 snapshot（收盘快照仍由 EOD 流程定稿）。
+    try:
+        _buckets = []
+        for _s, _e in ((575, 690), (785, 900)):
+            _t = _s
+            while _t <= _e:
+                _buckets.append('%02d:%02d' % (_t // 60, _t % 60))
+                _t += 5
+        _asof = sh_times[-1] if sh_times else ''
+        _arrive = [b for b in _buckets if _asof and b <= _asof]
+        _live_items, _live_total = {}, {}
+        if _arrive:
+            for _it in items:
+                _code, _tc = _it.get('code'), _it.get('tcode')
+                _series = etf_series.get(_tc)
+                if not _code or not _series:
+                    continue
+                _total = float(sum(_series))
+                if _total <= 0:
+                    continue
+                _seq, _j, _cur = [], 0, 0.0
+                for _b in _arrive:
+                    while _j < len(sh_times) and sh_times[_j] <= _b:
+                        _cur += _series[_j]
+                        _j += 1
+                    _seq.append([_b, round(min(1.0, max(0.0, _cur / _total)), 5)])
+                _seq[-1][1] = 1.0   # 最右一根 = 截至当前累计
+                _live_items[_code] = _seq
+                _live_total[_code] = round(_total, 4)
+        if _live_items:
+            shape_live = {
+                'date': today_dash.replace('-', ''),
+                'asof': _asof,
+                'final': bool(_asof and _asof >= CLOSE_SLOT),
+                'buckets': _buckets,
+                'items': _live_items,
+                'amount_yi': _live_total,
+            }
+            atomic_write_json(SHAPE_LIVE_JSON, shape_live)
+            atomic_write_js(SHAPE_LIVE_JS, 'SHAPE_LIVE', shape_live)
+            print('[OK] shape_live 实时日内分布: %d 只，截至 %s%s'
+                  % (len(_live_items), _asof, '（收盘定稿口径）' if shape_live['final'] else ''))
+        else:
+            print('[WARN] shape_live 未生成：无有效分钟成交额')
+    except Exception as _e:
+        print('[WARN] shape_live 生成失败: %s' % _e)
+
 
     # 4a. 同步刷新 index.html 内嵌 window.INTRADAY_MIN（2026-11-26 新增）
     # 页面首屏直接读内嵌块，若内嵌块长期不更新会与 data/intraday_min.json 出现
