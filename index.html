@@ -2525,7 +2525,9 @@ window.fetchLiveIntraday = function() {
     
     var utEl = document.getElementById('intradayUpdateTime');
     if (utEl) {
-      utEl.innerHTML = '<span style="color:#005eb8;font-weight:700;">● 盘中实时更新 ' + timeStr + '</span> ' +
+      var _ms = (typeof marketState === 'function') ? marketState() : {trading:true, lunch:false};
+  var _liveTxt = _ms.trading ? ('● 盘中实时更新 ' + timeStr) : (_ms.lunch ? ('● 午间休市 · 数据锁定 ' + timeStr) : ('● 已收盘 · 数据截至 ' + timeStr + ' 定稿'));
+  utEl.innerHTML = '<span style="color:' + (_ms.trading ? '#005eb8' : '#0a7f3f') + ';font-weight:700;">' + _liveTxt + '</span> ' +
         '(沪指: ' + curSh.toFixed(2) + ' <span style="color:' + (chgSh >= 0 ? '#d9001b' : '#008000') + '">' + (chgSh >= 0 ? '+' : '') + chgSh + '%</span> | ' +
         '创指: ' + (curCy ? curCy.toFixed(2) : '--') + ' <span style="color:' + (chgCy >= 0 ? '#d9001b' : '#008000') + '">' + (chgCy >= 0 ? '+' : '') + chgCy + '%</span>)';
     }
