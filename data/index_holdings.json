@@ -1,70 +1,70 @@
 {
-  "asof": "20261204",
+  "asof": "20261207",
   "basis": "total_mktcap",
   "source": "qt.gtimg.cn",
-  "base_date": "20260930",
+  "base_date": "20261008",
   "all_a": {
     "code": "sh000985",
     "name": "中证全指",
-    "float_mktcap": 857785.8
+    "float_mktcap": 852490.5
   },
-  "ratio_26": 1.525,
-  "ratio_top4": 0.636,
+  "ratio_26": 1.541,
+  "ratio_top4": 0.655,
   "items": [
     {
       "name": "创业板指",
       "code": "sz399006",
       "etf_count": 2,
-      "etf_mktcap": 1591.3,
-      "index_mktcap": 141032.4,
-      "close": 2354.09,
-      "ratio": 1.128,
-      "ratio_2m": 0.411,
-      "chg_bp": 71.7
+      "etf_mktcap": 1575.7,
+      "index_mktcap": 137912.6,
+      "close": 2301.07,
+      "ratio": 1.143,
+      "ratio_2m": 0.424,
+      "chg_bp": 71.9
     },
     {
       "name": "沪深300",
       "code": "sh000300",
       "etf_count": 6,
-      "etf_mktcap": 5622.4,
-      "index_mktcap": 510013.7,
-      "close": 4005.79,
-      "ratio": 1.102,
-      "ratio_2m": 0.458,
-      "chg_bp": 64.4
+      "etf_mktcap": 5746.6,
+      "index_mktcap": 509021.9,
+      "close": 3994.11,
+      "ratio": 1.129,
+      "ratio_2m": 0.457,
+      "chg_bp": 67.2
     },
     {
       "name": "中证1000",
       "code": "sh000852",
       "etf_count": 4,
-      "etf_mktcap": 1018.2,
-      "index_mktcap": 116712.9,
-      "close": 6070.0,
-      "ratio": 0.872,
-      "ratio_2m": 0.273,
-      "chg_bp": 59.9
+      "etf_mktcap": 969.6,
+      "index_mktcap": 115117.1,
+      "close": 5980.25,
+      "ratio": 0.842,
+      "ratio_2m": 0.281,
+      "chg_bp": 56.1
     },
     {
       "name": "中证500",
       "code": "sh000905",
       "etf_count": 3,
-      "etf_mktcap": 1061.8,
-      "index_mktcap": 143371.7,
-      "close": 6415.04,
-      "ratio": 0.741,
-      "ratio_2m": 0.392,
-      "chg_bp": 34.8
+      "etf_mktcap": 1085.3,
+      "index_mktcap": 142328.0,
+      "close": 6354.94,
+      "ratio": 0.763,
+      "ratio_2m": 0.393,
+      "chg_bp": 37.0
     },
     {
       "name": "上证50",
       "code": "sh000016",
       "etf_count": 1,
-      "etf_mktcap": 730.3,
-      "index_mktcap": 244658.7,
-      "close": 2822.7,
-      "ratio": 0.299,
+      "etf_mktcap": 717.8,
+      "index_mktcap": 244377.6,
+      "close": 2822.08,
+      "ratio": 0.294,
       "ratio_2m": 0.082,
-      "chg_bp": 21.7
+      "chg_bp": 21.2
     }
   ]
 }
