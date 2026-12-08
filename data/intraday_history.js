@@ -1,5 +1,5 @@
 window.INTRADAY_HISTORY = {
-  "generated_at": "2026-12-08 10:11:24",
+  "generated_at": "2026-12-08 10:12:39",
   "keep_days": 20,
   "dates": [
     "2026-11-18",
@@ -30844,7 +30844,7 @@ window.INTRADAY_HISTORY = {
         3610.383,
         3609.795,
         3611.34,
-        3610.829
+        3610.372
       ],
       "cy_points": [
         2285.17,
@@ -30888,14 +30888,14 @@ window.INTRADAY_HISTORY = {
         2315.979,
         2314.485,
         2315.849,
-        2316.031
+        2315.807
       ],
       "prev_close_cy": 2298.328,
       "scope_20": {
         "count": 20,
-        "total_today_amount": 120.05,
+        "total_today_amount": 122.11,
         "total_avg20_amount": 590.16,
-        "ratio": 0.2,
+        "ratio": 0.21,
         "peak_time": "09:30",
         "peak_amount": 7.24,
         "min_amount": [
@@ -30939,8 +30939,8 @@ window.INTRADAY_HISTORY = {
           3.36,
           3.39,
           3.41,
-          3.61,
-          0.12
+          3.64,
+          2.15
         ],
         "cum_amount": [
           7.24,
@@ -30983,8 +30983,8 @@ window.INTRADAY_HISTORY = {
           109.52,
           112.91,
           116.32,
-          119.93,
-          120.05
+          119.96,
+          122.11
         ],
         "base_cum_amount": [
           14.05,
@@ -31033,9 +31033,9 @@ window.INTRADAY_HISTORY = {
       },
       "scope_26": {
         "count": 26,
-        "total_today_amount": 165.37,
+        "total_today_amount": 168.19,
         "total_avg20_amount": 775.27,
-        "ratio": 0.21,
+        "ratio": 0.22,
         "peak_time": "09:30",
         "peak_amount": 9.36,
         "min_amount": [
@@ -31079,8 +31079,8 @@ window.INTRADAY_HISTORY = {
           5.74,
           4.33,
           4.28,
-          4.96,
-          0.21
+          4.99,
+          3.0
         ],
         "cum_amount": [
           9.36,
@@ -31123,8 +31123,8 @@ window.INTRADAY_HISTORY = {
           151.59,
           155.92,
           160.2,
-          165.16,
-          165.37
+          165.19,
+          168.19
         ],
         "base_cum_amount": [
           18.46,
