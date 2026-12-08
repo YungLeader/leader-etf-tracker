@@ -1,5 +1,5 @@
 window.INTRADAY_HISTORY = {
-  "generated_at": "2026-12-08 09:33:22",
+  "generated_at": "2026-12-08 09:34:36",
   "keep_days": 20,
   "dates": [
     "2026-11-18",
@@ -30761,22 +30761,28 @@ window.INTRADAY_HISTORY = {
       "times": [
         "09:30",
         "09:31",
-        "09:32"
+        "09:32",
+        "09:33",
+        "09:34"
       ],
       "sh_points": [
         3594.059,
         3592.657,
-        3590.779
+        3590.779,
+        3588.14,
+        3587.464
       ],
       "cy_points": [
         2285.17,
         2281.763,
-        2283.151
+        2282.834,
+        2275.16,
+        2275.679
       ],
       "prev_close_cy": 2298.328,
       "scope_20": {
         "count": 20,
-        "total_today_amount": 15.2,
+        "total_today_amount": 19.93,
         "total_avg20_amount": 590.16,
         "ratio": 0.03,
         "peak_time": "09:30",
@@ -30784,22 +30790,28 @@ window.INTRADAY_HISTORY = {
         "min_amount": [
           7.24,
           3.77,
-          4.19
+          4.25,
+          4.08,
+          0.59
         ],
         "cum_amount": [
           7.24,
           11.01,
-          15.2
+          15.26,
+          19.34,
+          19.93
         ],
         "base_cum_amount": [
-          196.72,
-          393.44,
+          118.03,
+          236.06,
+          354.1,
+          472.13,
           590.16
         ]
       },
       "scope_26": {
         "count": 26,
-        "total_today_amount": 19.95,
+        "total_today_amount": 26.87,
         "total_avg20_amount": 775.27,
         "ratio": 0.03,
         "peak_time": "09:30",
@@ -30807,16 +30819,22 @@ window.INTRADAY_HISTORY = {
         "min_amount": [
           9.36,
           4.91,
-          5.68
+          5.74,
+          5.31,
+          1.55
         ],
         "cum_amount": [
           9.36,
           14.27,
-          19.95
+          20.01,
+          25.32,
+          26.87
         ],
         "base_cum_amount": [
-          258.42,
-          516.85,
+          155.05,
+          310.11,
+          465.16,
+          620.22,
           775.27
         ]
       }
