@@ -341,6 +341,17 @@ table.mtx th:last-child{border-left:1px solid var(--line)}
   .mwrap{max-height:none}
   .statusbar .sb-btn{padding:4px 9px;font-size:11.5px}
 }
+/* ---------- 表头术语气泡（悬停/聚焦显示大白话解释） ---------- */
+.term-tip{position:fixed;z-index:10000;left:0;top:0;max-width:300px;background:rgba(23,26,32,.97);color:#fff;
+  font-size:11.5px;line-height:1.62;padding:9px 11px;border-radius:7px;text-align:left;white-space:normal;
+  box-shadow:0 6px 22px rgba(0,0,0,.34);pointer-events:none;opacity:0;transform:translateY(-4px);
+  transition:opacity .12s ease,transform .12s ease;font-family:-apple-system,"PingFang SC",sans-serif}
+.term-tip.on{opacity:1;transform:translateY(0)}
+.term-tip .tt-q{display:block;margin-bottom:4px;color:#7fe0c0;font-weight:600;font-size:12px}
+.term-tip .tt-row{display:block;margin-top:2px;color:#e6e8ec}
+.term-tip .tt-row b{color:#ffd479;font-weight:600}
+table.dt thead th[data-tip]{cursor:help;position:relative}
+@media (hover:none){table.dt thead th[data-tip]{cursor:default}}
 </style>
 </head>
 <body>
@@ -619,16 +630,16 @@ table.mtx th:last-child{border-left:1px solid var(--line)}
       <col style="width:5%"><col style="width:5%">
     </colgroup>
     <thead><tr>
-      <th>ETF</th><th>跟踪指数</th><th>规模(亿)</th><th>成交额(亿)</th>
-      <th id="thRatio">较20日均</th>
-      <th title="外盘−内盘 逐笔主动买卖推算，非资金流向、非申赎、不含大宗">主动净买入<sup>①</sup></th>
-      <th>涨跌</th>
-      <th title="交易所公布的真实场内份额（沪市上交所、深市东财 f84），下方为与上一份快照的份额变化估值">份额(亿份)<sup>②</sup></th>
-      <th title="近 30 个交易日每日成交额，末根为主色高亮的当日值">近30日成交额</th>
-      <th id="thShape" title="48 点日内成交额分布，红色柱为尾盘 14:30-15:00 时段"><span id="thShapeLabel">日内成交额分布</span><span class="tail-legend"><i></i>尾盘</span></th><th>汇金持仓(25年报·亿份)</th>
-      <th title="当日份额变化 ÷ 2025年末份额 ÷ 0.1%；1 倍量 = 2025年末份额 × 0.1%">当日倍量<sup>④</sup></th>
-      <th title="当日份额 ÷ 2025年末份额 − 1；负值表示比年报口径还低，0% 即「满水位」">满水位差<sup>④</sup></th>
-      <th title="自 2025年末起逐日仅累加正向倍量，不扣赎回">累计买入倍量<sup>④</sup></th>
+      <th data-tip="etf">ETF</th><th data-tip="index">跟踪指数</th><th data-tip="scale">规模(亿)</th><th data-tip="amount">成交额(亿)</th>
+      <th id="thRatio" data-tip="ratio">较20日均</th>
+      <th data-tip="net">主动净买入<sup>①</sup></th>
+      <th data-tip="pct">涨跌</th>
+      <th data-tip="shares">份额(亿份)<sup>②</sup></th>
+      <th data-tip="hist30">近30日成交额</th>
+      <th id="thShape" data-tip="shape"><span id="thShapeLabel">日内成交额分布</span><span class="tail-legend"><i></i>尾盘</span></th><th data-tip="huijin">汇金持仓(25年报·亿份)</th>
+      <th data-tip="bei">当日倍量<sup>④</sup></th>
+      <th data-tip="gap">满水位差<sup>④</sup></th>
+      <th data-tip="cum">累计买入倍量<sup>④</sup></th>
     </tr></thead>
     <tbody id="tbody"></tbody>
   </table>
@@ -2956,22 +2967,30 @@ window.fetchLiveIntraday = function() {
 
   // ---------- 日内成交额分布：盘中实时数据加载 + 列头口径标注 ----------
   (function(){
+    // 本 IIFE 内自备日期工具（此前引用了另一个 IIFE 的私有函数，导致列头标注一直抛错不更新）
+    function bjDate8(){
+      var n=new Date(), bj=new Date(n.getTime()+n.getTimezoneOffset()*60000+8*3600000);
+      return ''+bj.getFullYear()+('0'+(bj.getMonth()+1)).slice(-2)+('0'+bj.getDate()).slice(-2);
+    }
+    function snapDate8(){
+      try{ var s=window.SNAPSHOT; if(s && s.trade_date) return String(s.trade_date); }catch(e){}
+      return '';
+    }
     function updateShapeHead(){
       var th=document.getElementById('thShape'), lb=document.getElementById('thShapeLabel');
       if(!th) return;
       var snap=snapDate8(), today=bjDate8(), live=window.SHAPE_LIVE||null;
-      var base='48 点日内成交额分布（5 分钟一格，48 点），红色柱为尾盘 14:30-15:00 时段';
       if(live && live.items && live.date && live.date!==snap && (!snap || String(live.date)>=snap)){
         if(lb) lb.textContent='日内分布·实时'+(live.asof||'');
-        th.title=base+'。当前显示 '+live.date+' 盘中实时分时（分母=截至该时点的当日累计成交额），数据截至 '+(live.asof||'')+'。';
+        th.dataset.note='当前显示 '+live.date+' 盘中实时分时（分母=截至该时点的当日累计成交额），数据截至 '+(live.asof||'')+'。';
         th.style.color='';
       }else if(snap && today && snap!==today){
         if(lb) lb.textContent='日内分布·收盘'+snap.slice(4,6)+'-'+snap.slice(6,8);
-        th.title=base+'。今日尚无实时分时数据，当前显示最近收盘快照 '+snap+' 的定稿数据（占全天比例）。';
+        th.dataset.note='今日尚无实时分时数据，当前显示最近收盘快照 '+snap+' 的定稿数据（占全天比例）。';
         th.style.color='#b26b00';
       }else{
         if(lb) lb.textContent='日内成交额分布';
-        th.title=base+'。当日收盘定稿数据（占全天比例）。';
+        th.dataset.note='当日收盘定稿数据（占全天比例）。';
         th.style.color='';
       }
     }
@@ -2994,6 +3013,107 @@ window.fetchLiveIntraday = function() {
     else updateShapeHead();
     loadShapeLive();
     setInterval(loadShapeLive, 60000);
+  })();
+
+  // ---------- 表头术语提示：悬停（桌面）/ 点击（触屏）显示大白话解释 ----------
+  (function(){
+    var TIPS={
+      etf:['ETF（名称与代码）',
+        '这就是这只基金的名字和场内交易代码，代码就是你在券商 App 里输入的那串数字。',
+        '<b>怎么读</b>：同一个指数往往有好几家基金公司各发一只，名字看着像但代码不同，别混着看。'],
+      index:['跟踪指数',
+        '这只基金照抄的是哪个指数，买它就等于一篮子买那个指数的成分股。',
+        '<b>怎么读</b>：看指数就知道它装的是什么货——沪深300是大盘蓝筹，中证1000是小盘股，科创50是硬科技。'],
+      scale:['规模(亿)',
+        '这只 ETF 一共管着多少钱 = 总份额 × 每份净值。',
+        '<b>怎么读</b>：规模越大越扛砸，一笔大单不容易把价格打偏；规模太小的（20 亿以下）买卖容易吃亏，还有清盘风险。'],
+      amount:['成交额(亿)',
+        '今天到此刻在二级市场一共换了多少钱。买一笔卖一笔各算一次，同一笔钱来回倒手会被重复计入。',
+        '<b>怎么读</b>：成交额大只说明这里人多、热闹，<b>不等于有人在净买入</b>；要看方向得看「主动净买入」和「份额」。'],
+      ratio:['同时点倍数（较20日均）',
+        '今天到此刻的成交额，除以过去 20 个交易日「同一个时刻」平均已经走完的成交额。',
+        '<b>怎么读</b>：<b>1.0 = 和平时一模一样</b>；1.5 以上算明显放量，3 以上属于异动。',
+        '<b>为什么不用全天均额去除</b>：上午 11 点拿半天成交额去除全天平均，必然显得虚高，所以统一按「同一时刻」对齐才有可比性。'],
+      net:['主动净买入①',
+        '按每一笔成交的方向推算：主动买（抢着买、成交在卖价）减主动卖（急着卖、成交在买价）。',
+        '<b>怎么读</b>：正数说明买盘更急，负数说明卖盘更急，用来看当天的多空情绪。',
+        '<b>别误读</b>：这只是逐笔方向的推算，不是真实资金净流入，不含大宗交易和协议转让，<b>更不能当成「国家队买了多少钱」</b>。'],
+      pct:['涨跌',
+        '这只 ETF 今天相对昨天收盘价涨了或跌了多少百分比。'],
+      shares:['份额(亿份)②',
+        '交易所每天收盘后公布的<b>总份额</b>。这是目前唯一公开、真实、能验证的资金进出痕迹。',
+        '<b>怎么读</b>：份额增加 ＝ 有人在一级市场申购（钱进来）；份额减少 ＝ 有人赎回（钱出去）。',
+        '下方小字是较上一份快照的份额变化；标「待积累」表示这只标的还没有前一交易日份额可比，暂时算不出变化。'],
+      hist30:['近30日成交额',
+        '最近 30 个交易日每天的成交额画成小柱子，最后一根是今天。',
+        '<b>怎么读</b>：一眼看今天是不是明显比前几根高；再配「同时点倍数」确认放量是真的还是假热闹。'],
+      shape:['日内成交额分布',
+        '今天每 5 分钟成交了多少钱，画成柱子，红色那段是尾盘 14:30-15:00。',
+        '<b>怎么读</b>：早盘就堆量 ＝ 有人开盘抢筹；尾盘堆量 ＝ 有人趁收盘前建仓或砸盘；全天平缓 ＝ 没人管它。',
+        '显示「—」表示这只标的当天拿不到分钟级数据，只影响这一列，其它列正常。'],
+      huijin:['汇金持仓(25年报·亿份)',
+        '2025 年年报里披露的中央汇金持有份额。',
+        '<b>怎么读</b>：这是<b>最后一次实名披露</b>的数据（此后已停止披露），所以只能当「基准尺」用来折算倍量，<b>不代表现在的真实持仓</b>。'],
+      bei:['当日倍量④',
+        '今天这只 ETF 的份额比昨天多了或少了多少，再折算成「几个小格」。<b>1 倍量 = 2025 年末份额 × 0.1%</b>。',
+        '<b>怎么读</b>：<b>正数 = 净申购（钱进来），负数 = 净赎回（钱出去）</b>。±1 倍量是日常小波动，<b>±5 倍量以上算异常大动作</b>。列头旁的小日期标签表示和哪一天比。',
+        '<b>别误读</b>：只看得到份额净变化，<b>看不到是谁在动</b>，不等于汇金；场内买卖不改份额，「做T」这类操作在这里完全隐形。',
+        '深市标的显示「—」是因为还没有历史份额序列，需逐日累积后才能算。'],
+      gap:['满水位差④',
+        '现在的份额比 2025 年末那个水位高还是低，用百分比表示。',
+        '<b>怎么读</b>：<b>0% ＝ 刚好回到年报水位</b>（所谓满水位）；<b>负数 ＝ 还没回到</b>，说明整体仍在净赎回；<b>正数 ＝ 已经超过</b>年报水位。',
+        '<b>别误读</b>：这只是相对刻度，<b>不是「还能买多少」</b>。有的标的汇金年报持仓份额已高于当前总份额，理论上回不去。'],
+      cum:['累计买入倍量④',
+        '从 2025 年末到今天，把所有「买入日」的倍量加起来，卖出的日子不扣减。',
+        '<b>怎么读</b>：衡量这段时期<b>累计加仓的厚度</b>，越大说明买得越猛、越持续。',
+        '同格小字是净额（买卖全算）：两个数一正一负，说明「买得很猛，也卖得很猛」。']
+    };
+    var tipEl=null, curTh=null;
+    function ensureTip(){
+      if(!tipEl){ tipEl=document.createElement('div'); tipEl.className='term-tip'; document.body.appendChild(tipEl); }
+      return tipEl;
+    }
+    function showTip(th){
+      var k=th.getAttribute('data-tip'), t=TIPS[k];
+      if(!t) return;
+      var el=ensureTip(), html='<span class="tt-q">'+t[0]+'</span>';
+      for(var i=1;i<t.length;i++) html+='<span class="tt-row">'+t[i]+'</span>';
+      if(th.dataset.note) html+='<span class="tt-row">'+th.dataset.note+'</span>';
+      el.innerHTML=html;
+      el.classList.add('on');
+      el.style.left='-9999px'; el.style.top='0px';
+      var w=el.offsetWidth, h=el.offsetHeight, r=th.getBoundingClientRect();
+      var left=Math.min(Math.max(8, r.left+r.width/2-w/2), Math.max(8, window.innerWidth-w-8));
+      var top=r.top-h-10;
+      if(top<8) top=Math.min(r.bottom+10, Math.max(8, window.innerHeight-h-8));
+      el.style.left=left+'px'; el.style.top=top+'px';
+      curTh=th;
+    }
+    function hideTip(){ if(tipEl) tipEl.classList.remove('on'); curTh=null; }
+    function bind(){
+      var ths=document.querySelectorAll('table.dt thead th[data-tip]');
+      for(var i=0;i<ths.length;i++){
+        (function(th){
+          if(th.dataset.tipBound==='1') return;
+          th.dataset.tipBound='1';
+          th.addEventListener('mouseenter', function(){ showTip(th); });
+          th.addEventListener('mouseleave', hideTip);
+          th.addEventListener('focus', function(){ showTip(th); });
+          th.addEventListener('blur', hideTip);
+          th.setAttribute('tabindex','0');
+          th.addEventListener('click', function(e){
+            if(curTh===th){ hideTip(); } else { showTip(th); }
+            e.stopPropagation();
+          });
+        })(ths[i]);
+      }
+    }
+    window.addEventListener('scroll', hideTip, {passive:true});
+    window.addEventListener('resize', hideTip);
+    document.addEventListener('click', hideTip);
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bind);
+    else bind();
+    setInterval(function(){ if(!curTh) bind(); }, 5000);
   })();
 </script>
 
