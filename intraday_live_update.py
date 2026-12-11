@@ -143,7 +143,10 @@ def compute_and_push():
     # 读取持仓快照
     with open(SNAPSHOT_PATH, 'r', encoding='utf-8') as f:
         content = f.read()
-    snapshot = json.loads(content.split('window.SNAPSHOT = ')[1].rstrip().rstrip(';'))
+    m = re.search(r'window\.SNAPSHOT\s*=\s*(\{.*\})\s*;?\s*$', content, re.S)
+    if not m:
+        raise SystemExit('snapshot.js 解析失败: 未找到 window.SNAPSHOT')
+    snapshot = json.loads(m.group(1))
     items = snapshot.get('items', [])
     core_items = [it for it in items if it.get('group') == 'core']
 
