@@ -1084,6 +1084,18 @@ def main():
     rebuild_index_html(macro, intraday_data, today_dash)
     print("✅ index.html 全局重新编译完成！")
 
+    # 4.5 重算汇金份额监控指标（当日倍量 / 满水位差 / 累计买入倍量），写回 snapshot.huijin_scale
+    try:
+        print("⏳ 正在按交易所真实份额重算汇金倍量指标...")
+        _es = subprocess.run([sys.executable, os.path.join(REPO_DIR, 'exchange_shares.py')],
+                             cwd=REPO_DIR, capture_output=True, text=True, timeout=900)
+        for _ln in ( _es.stdout or '').strip().splitlines()[-4:]:
+            print("  " + _ln)
+        if _es.returncode != 0:
+            print(f"[WARN] exchange_shares.py 退出码 {_es.returncode}: {(_es.stderr or '')[-400:]}")
+    except Exception as e:
+        print(f"[ERROR] 汇金倍量指标重算失败（不影响其它数据）: {type(e).__name__}: {e}")
+
     # 5. Git 提交与推送
     try:
         env = apply_proxy(os.environ.copy())

@@ -362,18 +362,24 @@ def compute_and_push():
 
     print(f"✅ 分时数据写入完成: {n_pts}条, 累计{scope_20['total_today_amount']:.1f}亿(20只)")
 
-    # 5. Git push（只推 data/ 下的分钟数据，不更新 index.html）
+    # 5. Git push（推 data/ 下的分钟数据 + 实时日内分布 + 盘中分时归档，不更新 index.html）
     os.chdir(REPO_DIR)
     env = apply_proxy(os.environ.copy())
     env['PATH'] = f"/opt/homebrew/bin:/usr/local/bin:{env.get('PATH', '')}"
     try:
-        subprocess.run(['git', 'add', 'data/intraday_min.json', 'data/intraday_min.js'],
+        add_paths = ['data/intraday_min.json', 'data/intraday_min.js',
+                     'data/shape_live.json', 'data/shape_live.js',
+                     'data/intraday_history.json', 'data/intraday_history.js']
+        add_paths = [p for p in add_paths if os.path.exists(os.path.join(REPO_DIR, p))]
+        subprocess.run(['git', 'add'] + add_paths,
                        check=True, capture_output=True, text=True)
         staged = subprocess.run(['git', 'diff', '--cached', '--name-only'],
                                 capture_output=True, text=True)
         if not staged.stdout.strip():
-            print("⏭️  分钟数据无变化，跳过 push")
+            print("⏭️  盘中数据无变化，跳过 push")
             return
+        staged_files = [x for x in staged.stdout.strip().splitlines() if x.strip()]
+        print(f"[GIT] 本次提交文件: {', '.join(staged_files)}")
         subprocess.run(['git', 'commit', '-m',
                         f'live: intraday update {now.strftime("%H:%M")} n={n_pts}'],
                        check=True, capture_output=True, text=True)
