@@ -5,24 +5,24 @@ window.INTRADAY_MIN = {
     "09:30"
   ],
   "sh_points": [
-    3616.702
+    3607.34
   ],
   "cy_points": [
-    2277.353
+    2273.302
   ],
   "prev_close_cy": 2274.199,
   "scope_20": {
     "count": 20,
-    "total_today_amount": 5.67,
+    "total_today_amount": 13.62,
     "total_avg20_amount": 593.64,
-    "ratio": 0.01,
+    "ratio": 0.02,
     "peak_time": "09:30",
-    "peak_amount": 5.67,
+    "peak_amount": 13.62,
     "min_amount": [
-      5.67
+      13.62
     ],
     "cum_amount": [
-      5.67
+      13.62
     ],
     "base_cum_amount": [
       593.64
@@ -30,16 +30,16 @@ window.INTRADAY_MIN = {
   },
   "scope_26": {
     "count": 26,
-    "total_today_amount": 8.7,
+    "total_today_amount": 19.29,
     "total_avg20_amount": 778.22,
-    "ratio": 0.01,
+    "ratio": 0.02,
     "peak_time": "09:30",
-    "peak_amount": 8.7,
+    "peak_amount": 19.29,
     "min_amount": [
-      8.7
+      19.29
     ],
     "cum_amount": [
-      8.7
+      19.29
     ],
     "base_cum_amount": [
       778.22
