@@ -1,5 +1,5 @@
 window.INTRADAY_MIN = {
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "prev_close": 3616.7,
   "times": [
     "09:30"
