@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14 09:32:41",
+  "generated_at": "2026-12-14 09:33:54",
   "keep_days": 20,
   "dates": [
     "2026-11-25",
@@ -28671,54 +28671,72 @@
       "prev_close": 3630.06,
       "times": [
         "09:30",
-        "09:31"
+        "09:31",
+        "09:32",
+        "09:33"
       ],
       "sh_points": [
         3634.559,
-        3633.93
+        3633.919,
+        3632.785,
+        3632.889
       ],
       "cy_points": [
         2337.202,
-        2335.548
+        2335.548,
+        2337.855,
+        2335.38
       ],
       "prev_close_cy": 2333.087,
       "scope_20": {
         "count": 20,
-        "total_today_amount": 15.26,
+        "total_today_amount": 22.14,
         "total_avg20_amount": 593.64,
-        "ratio": 0.03,
+        "ratio": 0.04,
         "peak_time": "09:30",
         "peak_amount": 10.89,
         "min_amount": [
           10.89,
-          4.37
+          4.43,
+          3.9,
+          2.92
         ],
         "cum_amount": [
           10.89,
-          15.26
+          15.32,
+          19.22,
+          22.14
         ],
         "base_cum_amount": [
+          148.41,
           296.82,
+          445.23,
           593.64
         ]
       },
       "scope_26": {
         "count": 26,
-        "total_today_amount": 21.18,
+        "total_today_amount": 30.75,
         "total_avg20_amount": 778.22,
-        "ratio": 0.03,
+        "ratio": 0.04,
         "peak_time": "09:30",
         "peak_amount": 15.07,
         "min_amount": [
           15.07,
-          6.11
+          6.17,
+          5.44,
+          4.07
         ],
         "cum_amount": [
           15.07,
-          21.18
+          21.24,
+          26.68,
+          30.75
         ],
         "base_cum_amount": [
+          194.56,
           389.11,
+          583.66,
           778.22
         ]
       }
