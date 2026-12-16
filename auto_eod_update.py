@@ -1116,7 +1116,11 @@ def main():
         if has_changes:
             msg = f"auto: daily EOD update {today_dash} with dual-scope intraday minute and macro data"
             subprocess.run(['git', 'commit', '-m', msg], cwd=REPO_DIR, check=True)
-            subprocess.run(['git', 'push', 'origin', 'main'], cwd=REPO_DIR, env=env, check=True)
+            push_cmd = ['git']
+            if PROXY_OK:
+                push_cmd += ['-c', f'http.proxy={PROXY_URL}', '-c', f'https.proxy={PROXY_URL}']
+            push_cmd += ['push', 'origin', 'main']
+            subprocess.run(push_cmd, cwd=REPO_DIR, env=env, check=True)
             print("🚀 GitHub Pages 远程代码库推送成功！")
         else:
             print("ℹ️ data/ 与 index.html 无实际变更，跳过提交。")
