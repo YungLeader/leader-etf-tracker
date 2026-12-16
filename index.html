@@ -652,7 +652,7 @@ table.dt thead th[data-tip]{cursor:help;position:relative}
   <div><b>③ 日内成交额分布</b> = 当日分时的成交额累计曲线（每 5 分钟一格，共 48 点）。<b>盘中每分钟刷新</b>：<code>intraday_live_update.py</code> 按当日分时实时重算并写入 <code>data/shape_live.json</code>，此时分母为「截至该时点当日累计成交额」；<b>收盘后</b>由 <code>auto_eod_update.py</code> 按全天累计成交额定稿写入快照。当日暂无实时分时时，该列显示最近收盘快照并在列头标注「收盘 MM-DD」。该列显示「<b>—</b>」表示<b>该标的当日没有分钟级成交额数据来源</b>（行情接口未返回它的分时序列），<b>仅此列留空，不影响成交额、份额、主动净买入、净流入等其它列</b>；鼠标悬停可看到具体说明。</div>
   <div><b>④ 当日倍量 / 满水位差 / 累计买入倍量</b> = 按交易所真实份额复刻的「国家队份额监控」口径，基准为 <b>2025 年末（20251231）官方份额 B</b>，<b>1 倍量 = B × 0.1%</b>。<br>
   <b>当日倍量</b> = (当日份额 − 上一交易日份额) ÷ B ÷ 0.1%，正数为买入、负数为赎回；<b>满水位差</b> = 当日份额 ÷ B − 1，<b>0% 即「回到年报口径的满水位」</b>，负值表示比 2025 年末还低，这只是相对刻度，不代表真实可回补空间（部分标的汇金 2025 年报持仓份额已高于当前总份额）；<b>累计买入倍量</b> = 自 2025 年末起逐日只累加正向倍量、<b>不扣赎回</b>，是「累计买入强度的刻度」，不等于净买入，净额见同格小字。<br>
-  单日份额变动超过 B 的 5% 判为数据异常，标记「异常」且不计入合计。<b>深市标的因公开渠道无法回溯日频历史份额，三列显示「—」，自 2026-12-11 起按日累积后自动补齐。</b>本组指标为按公开份额推算的观察刻度，不构成对汇金实际交易的确认。</div>
+  单日份额变动超过基准 B 的 5% 时标记「大额」提示，说明这是真实的大额申购/赎回，<b>仍全额计入合计</b>（份额取自交易所官方报表或已核实的真值，变动大不等于数据错误）。本组指标为按公开份额推算的观察刻度，不构成对汇金实际交易的确认。</div>
 </div>
 
 </div>
@@ -1316,7 +1316,7 @@ function bootSnapshot(){
   function beiCell(it){
     var p=hsRow(it.code);
     if(!p||p.bei===undefined) return '<span class="muted" title="该标的暂无交易所历史份额，指标待数据累积">—</span>';
-    if(p.suspect) return '<span class="muted" title="单日份额变动超过基准 5%，判定为数据异常，不计入合计">异常</span>';
+    if(p.suspect) return '<div class="num '+cls(p.bei)+'" style="font-weight:700">'+signed(p.bei)+'<span class="muted" style="font-weight:400;margin-left:4px" title="单日份额变动超过基准 5%，属真实大额申赎（份额取自交易所官方或已核实），已计入合计">大额</span></div>';
     return '<div class="num '+cls(p.bei)+'" style="font-weight:700">'+signed(p.bei)+'</div>';
   }
   function gapCell(it){

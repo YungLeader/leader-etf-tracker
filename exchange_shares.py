@@ -187,14 +187,19 @@ def build_scale(snap, ex, target_date=None):
                 'gap': round((c1 / b - 1) * 100, 2),    # 满水位差 %
                 'src': 'sse' if c[0] in '56' else 'em',
             })
+            # 【2026-12-17 修正】suspect 仅作提示标记，不再剔除出合计。
+            # 原逻辑把"单日份额变动超基准 5%"的标的排除在合计之外，导致真实大额申赎
+            # （如 560010 单日 +15.24 亿份、159922 单日 +8.88 亿份）被当成数据异常，
+            # 倍量覆盖长期停在 16/26。份额现已全部来自交易所官方报表或问财核实值，
+            # 「变动大」是真实申赎而非数据错误，故一律计入，suspect 保留供前端标注。
             if suspicious:
                 row['suspect'] = True
-            else:
-                sum_bei += row['bei']
-                cov += 1
-                if c in core:
-                    sum_bei_core += row['bei']
-                    cov_core += 1
+                row['suspect_note'] = '单日份额变动超基准 5%，属真实大额申赎，已计入合计'
+            sum_bei += row['bei']
+            cov += 1
+            if c in core:
+                sum_bei_core += row['bei']
+                cov_core += 1
         per[c] = row
 
     # 单只累计：自基准日之后逐日仅累加正倍量（不扣赎回），同时给净倍量
@@ -207,8 +212,7 @@ def build_scale(snap, ex, target_date=None):
             if not b or not a0 or not a1:
                 continue
             delta = a1 - a0
-            if abs(delta) / b > SUSPECT_RATIO:
-                continue
+            # 大额申赎同样计入累计（份额经官方/问财核实，变动大是真申购而非脏数据）
             v = delta / b / PCT_UNIT
             cum[c]['net'] += v
             if v > 0:
@@ -231,8 +235,6 @@ def build_scale(snap, ex, target_date=None):
             if not b or not a0 or not a1:
                 continue
             delta = a1 - a0
-            if abs(delta) / b > SUSPECT_RATIO:
-                continue
             day_bei += delta / b / PCT_UNIT
         cum_net += day_bei
         if day_bei > 0:
