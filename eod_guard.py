@@ -81,6 +81,23 @@ def read_shares_latest():
         return None
 
 
+def read_widebase():
+    """返回 (rows, 列 key 列表)；rows[0] 为最新交易日（文件内按倒序存放）"""
+    p = os.path.join(DATA, "widebase_netflow.json")
+    if not os.path.exists(p):
+        return None
+    try:
+        d = json.load(open(p, encoding="utf-8"))
+        rows = d.get("rows") or []
+        keys = [c.get("key") for c in (d.get("columns") or []) if c.get("key")]
+        return rows, keys
+    except Exception:
+        return None
+
+
+ZERO_EPS = 1e-9
+
+
 def check(today_compact, today_dash, fh):
     """返回 (ok: bool, details: dict)"""
     snap_d = read_snapshot_trade_date()
@@ -94,6 +111,7 @@ def check(today_compact, today_dash, fh):
     }
 
     problems = []
+    warnings = []
     if snap_d != today_compact:
         problems.append(f"snapshot.trade_date={snap_d}（应为 {today_compact}）")
     if macro_d != today_dash:
@@ -101,16 +119,55 @@ def check(today_compact, today_dash, fh):
     if shares_d != today_compact:
         problems.append(f"exchange_shares 最新={shares_d}（应为 {today_compact}）")
 
+    # 净流入矩阵（前端「大类宽基 ETF 日度净流入」卡片的数据源）
+    wb = read_widebase()
+    wb_latest, wb_nulls, wb_zero_cols = None, [], []
+    if wb is None:
+        problems.append("widebase_netflow.json 缺失或不可解析")
+    else:
+        rows, wkeys = wb
+        if not rows:
+            problems.append("widebase_netflow.rows 为空")
+        else:
+            head = rows[0]
+            wb_latest = str(head.get("date") or "")
+            if wb_latest != today_compact:
+                problems.append(f"widebase_netflow 最新={wb_latest}（应为 {today_compact}）")
+            if head.get("stale"):
+                problems.append("widebase_netflow 最新行 stale=true（份额源未日更）")
+            wb_nulls = [k for k in wkeys if head.get(k) is None]
+            if wb_nulls:
+                warnings.append(f"净流入最新行空值列 {'/'.join(wb_nulls)}")
+            recent = [r for r in rows[:3] if not r.get("stale")]
+            if len(recent) == 3:
+                for k in wkeys:
+                    vals = [r.get(k) for r in recent]
+                    if vals and all(isinstance(v, (int, float)) and abs(v) < ZERO_EPS for v in vals):
+                        wb_zero_cols.append(k)
+                if wb_zero_cols:
+                    warnings.append(f"净流入列连续3日恒为0 {'/'.join(wb_zero_cols)}（疑似数据源未更新）")
+
+    details.update({
+        "widebase_latest": wb_latest,
+        "widebase_null_cols": wb_nulls,
+        "widebase_zero_streak_cols": wb_zero_cols,
+        "warnings": warnings,
+    })
+
     log(f"  snapshot.trade_date = {snap_d}", fh)
     log(f"  macro_daily_history = {macro_d}", fh)
     log(f"  exchange_shares     = {shares_d}", fh)
+    log(f"  widebase_netflow    = {wb_latest}", fh)
 
     if problems:
         log("  [MISSING] 缺失项：", fh)
         for p in problems:
             log(f"    - {p}", fh)
         return False, details
-    log("  [OK] 三项数据均已更新至当日", fh)
+    for w in warnings:
+        log(f"  [WARN] {w}", fh)
+    if not warnings:
+        log("  [OK] 四项数据均已更新至当日且无异常", fh)
     return True, details
 
 
@@ -165,7 +222,12 @@ def main():
         ok, details = check(today_compact, today_dash, fh)
 
         if ok:
-            log("=== 守卫通过 ===", fh)
+            warns = details.get("warnings") or []
+            if warns:
+                log("=== 守卫通过（含告警） ===", fh)
+                notify("ETF看板数据告警", "；".join(warns)[:180])
+            else:
+                log("=== 守卫通过 ===", fh)
             return 0
 
         if no_rerun:

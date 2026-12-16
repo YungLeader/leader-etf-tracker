@@ -1,5 +1,5 @@
 window.WIDEBASE_NETFLOW = {
-  "generated_at": "2026-12-16 23:57:38",
+  "generated_at": "2026-12-17 02:41:38",
   "trade_date": "20261216",
   "unit": "亿元",
   "columns": [
@@ -46,22 +46,22 @@ window.WIDEBASE_NETFLOW = {
       "star50": 33.37,
       "csia500": 0.77,
       "chinext": -5.19,
-      "sse50": 0.0,
-      "other": 0.0,
-      "total": 148.92
+      "sse50": 0.03,
+      "other": -0.02,
+      "total": 148.93
     },
     {
       "date": "20261215",
       "stale": false,
-      "hs300": 5.11,
+      "hs300": 5.13,
       "csi1000": 25.06,
       "csi500": 25.69,
       "star50": 25.41,
       "csia500": -0.06,
       "chinext": 1.0,
-      "sse50": 0.0,
+      "sse50": -0.03,
       "other": -0.38,
-      "total": 81.83
+      "total": 81.82
     },
     {
       "date": "20261214",
@@ -222,7 +222,7 @@ window.WIDEBASE_NETFLOW = {
     {
       "date": "20261126",
       "stale": false,
-      "hs300": 13.45,
+      "hs300": 13.44,
       "csi1000": -1.68,
       "csi500": 6.18,
       "star50": 21.34,
@@ -230,7 +230,7 @@ window.WIDEBASE_NETFLOW = {
       "chinext": 10.28,
       "sse50": 1.74,
       "other": 1.47,
-      "total": 53.57
+      "total": 53.56
     },
     {
       "date": "20261125",
@@ -261,7 +261,7 @@ window.WIDEBASE_NETFLOW = {
     {
       "date": "20261123",
       "stale": false,
-      "hs300": 218.53,
+      "hs300": 218.5,
       "csi1000": -31.12,
       "csi500": -26.24,
       "star50": 5.67,
@@ -269,7 +269,7 @@ window.WIDEBASE_NETFLOW = {
       "chinext": 38.31,
       "sse50": 1.52,
       "other": 1.73,
-      "total": 209.58
+      "total": 209.55
     },
     {
       "date": "20261120",
@@ -372,8 +372,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": -0.48,
       "chinext": -26.86,
       "sse50": -3.06,
-      "other": -0.06,
-      "total": -25.62
+      "other": -0.05,
+      "total": -25.61
     },
     {
       "date": "20261110",
@@ -419,13 +419,13 @@ window.WIDEBASE_NETFLOW = {
       "stale": false,
       "hs300": 20.61,
       "csi1000": -19.75,
-      "csi500": -4.28,
+      "csi500": -4.25,
       "star50": 28.88,
       "csia500": 13.56,
       "chinext": 4.9,
       "sse50": -4.19,
-      "other": 0.86,
-      "total": 40.59
+      "other": 0.88,
+      "total": 40.64
     },
     {
       "date": "20261104",
@@ -489,8 +489,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": 5.66,
       "chinext": 44.37,
       "sse50": -6.8,
-      "other": 0.25,
-      "total": 124.39
+      "other": 0.27,
+      "total": 124.41
     },
     {
       "date": "20261028",
@@ -541,8 +541,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": 5.79,
       "chinext": 70.86,
       "sse50": 0.28,
-      "other": 0.96,
-      "total": 476.93
+      "other": 1.0,
+      "total": 476.97
     },
     {
       "date": "20261022",
@@ -606,8 +606,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": -3.94,
       "chinext": 17.25,
       "sse50": 37.63,
-      "other": -0.36,
-      "total": 219.32
+      "other": -0.38,
+      "total": 219.3
     },
     {
       "date": "20261015",
@@ -625,28 +625,28 @@ window.WIDEBASE_NETFLOW = {
     {
       "date": "20261014",
       "stale": false,
-      "hs300": -9.46,
+      "hs300": -9.42,
       "csi1000": -19.83,
       "csi500": -12.91,
       "star50": 16.83,
       "csia500": 1.09,
       "chinext": 19.28,
       "sse50": 0.49,
-      "other": 0.11,
-      "total": -4.4
+      "other": 0.13,
+      "total": -4.34
     },
     {
       "date": "20261013",
       "stale": false,
       "hs300": 20.22,
       "csi1000": 8.23,
-      "csi500": 2.39,
+      "csi500": 2.43,
       "star50": 13.89,
       "csia500": 2.85,
       "chinext": 27.98,
       "sse50": 5.22,
       "other": 0.75,
-      "total": 81.53
+      "total": 81.57
     },
     {
       "date": "20261012",
@@ -658,8 +658,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": 1.78,
       "chinext": 7.56,
       "sse50": -0.08,
-      "other": 0.23,
-      "total": 19.8
+      "other": 0.25,
+      "total": 19.82
     },
     {
       "date": "20261009",
@@ -671,8 +671,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": 2.66,
       "chinext": 24.88,
       "sse50": 5.46,
-      "other": 0.11,
-      "total": 137.44
+      "other": 0.13,
+      "total": 137.46
     },
     {
       "date": "20261008",
@@ -736,8 +736,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": -4.51,
       "chinext": 13.51,
       "sse50": -6.28,
-      "other": 0.65,
-      "total": -23.55
+      "other": 0.63,
+      "total": -23.57
     },
     {
       "date": "20260923",
@@ -749,8 +749,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": 1.65,
       "chinext": 2.68,
       "sse50": -2.89,
-      "other": 0.32,
-      "total": 53.26
+      "other": 0.34,
+      "total": 53.28
     },
     {
       "date": "20260922",
@@ -770,13 +770,13 @@ window.WIDEBASE_NETFLOW = {
       "stale": false,
       "hs300": 4.33,
       "csi1000": -8.05,
-      "csi500": -9.36,
+      "csi500": -9.39,
       "star50": 4.27,
       "csia500": -5.13,
       "chinext": -8.85,
       "sse50": -8.13,
       "other": -1.47,
-      "total": -32.39
+      "total": -32.42
     },
     {
       "date": "20260918",
@@ -788,20 +788,20 @@ window.WIDEBASE_NETFLOW = {
       "csia500": -0.0,
       "chinext": -4.51,
       "sse50": 5.06,
-      "other": 0.33,
-      "total": -13.69
+      "other": 0.31,
+      "total": -13.71
     },
     {
       "date": "20260917",
       "stale": false,
-      "hs300": -4.93,
+      "hs300": -4.97,
       "csi1000": -2.69,
       "csi500": -1.2,
       "star50": 4.17,
       "csia500": -3.19,
       "chinext": -13.02,
       "sse50": 5.88,
-      "other": -0.14,
+      "other": -0.1,
       "total": -15.12
     },
     {
@@ -866,21 +866,21 @@ window.WIDEBASE_NETFLOW = {
       "csia500": 4.21,
       "chinext": 3.99,
       "sse50": -3.88,
-      "other": 0.33,
-      "total": 19.49
+      "other": 0.35,
+      "total": 19.51
     },
     {
       "date": "20260909",
       "stale": false,
       "hs300": -15.1,
       "csi1000": -10.59,
-      "csi500": -9.47,
+      "csi500": -9.5,
       "star50": 10.78,
       "csia500": -0.83,
       "chinext": -1.18,
-      "sse50": 0.0,
+      "sse50": -0.03,
       "other": -0.6,
-      "total": -26.99
+      "total": -27.05
     },
     {
       "date": "20260908",
@@ -944,8 +944,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": -4.53,
       "chinext": 13.61,
       "sse50": -1.85,
-      "other": 0.29,
-      "total": -9.81
+      "other": 0.25,
+      "total": -9.85
     },
     {
       "date": "20260901",
@@ -970,8 +970,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": -0.56,
       "chinext": 5.0,
       "sse50": -0.99,
-      "other": 0.08,
-      "total": 24.39
+      "other": 0.12,
+      "total": 24.43
     },
     {
       "date": "20260828",
@@ -983,8 +983,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": -2.31,
       "chinext": -2.67,
       "sse50": -2.54,
-      "other": -0.18,
-      "total": -31.99
+      "other": -0.22,
+      "total": -32.03
     },
     {
       "date": "20260827",
@@ -1009,8 +1009,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": 3.64,
       "chinext": -8.47,
       "sse50": -11.66,
-      "other": 0.35,
-      "total": -54.38
+      "other": 0.4,
+      "total": -54.33
     },
     {
       "date": "20260825",
@@ -1035,8 +1035,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": 2.86,
       "chinext": 21.59,
       "sse50": 5.82,
-      "other": 0.01,
-      "total": 62.87
+      "other": -0.04,
+      "total": 62.82
     },
     {
       "date": "20260821",
@@ -1048,8 +1048,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": -11.44,
       "chinext": -16.47,
       "sse50": 1.0,
-      "other": -0.79,
-      "total": -63.82
+      "other": -0.81,
+      "total": -63.84
     },
     {
       "date": "20260820",
@@ -1100,8 +1100,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": -6.55,
       "chinext": -15.13,
       "sse50": -4.94,
-      "other": -0.48,
-      "total": -94.73
+      "other": -0.52,
+      "total": -94.77
     },
     {
       "date": "20260814",
@@ -1126,8 +1126,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": -5.72,
       "chinext": -10.94,
       "sse50": -1.15,
-      "other": 0.16,
-      "total": -92.06
+      "other": 0.18,
+      "total": -92.04
     },
     {
       "date": "20260812",
@@ -1217,8 +1217,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": -4.1,
       "chinext": -37.94,
       "sse50": -1.26,
-      "other": -0.38,
-      "total": -75.24
+      "other": -0.36,
+      "total": -75.22
     },
     {
       "date": "20260803",
@@ -1256,8 +1256,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": 15.52,
       "chinext": 72.35,
       "sse50": -5.91,
-      "other": 0.69,
-      "total": 196.55
+      "other": 0.71,
+      "total": 196.57
     },
     {
       "date": "20260729",
@@ -1295,8 +1295,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": 5.19,
       "chinext": 13.08,
       "sse50": 5.47,
-      "other": 0.83,
-      "total": 143.91
+      "other": 0.81,
+      "total": 143.89
     },
     {
       "date": "20260724",
@@ -1321,8 +1321,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": 4.67,
       "chinext": 2.79,
       "sse50": 10.94,
-      "other": 2.17,
-      "total": 67.17
+      "other": 2.16,
+      "total": 67.16
     },
     {
       "date": "20260722",
@@ -1333,9 +1333,9 @@ window.WIDEBASE_NETFLOW = {
       "star50": -25.27,
       "csia500": 2.59,
       "chinext": -15.18,
-      "sse50": 0.0,
+      "sse50": -0.03,
       "other": -0.92,
-      "total": -185.3
+      "total": -185.33
     },
     {
       "date": "20260721",
@@ -1347,8 +1347,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": -7.8,
       "chinext": -22.6,
       "sse50": -26.05,
-      "other": 0.19,
-      "total": -32.86
+      "other": 0.17,
+      "total": -32.88
     },
     {
       "date": "20260720",
@@ -1373,8 +1373,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": 23.19,
       "chinext": 76.29,
       "sse50": 2.56,
-      "other": 5.14,
-      "total": 396.34
+      "other": 5.13,
+      "total": 396.33
     },
     {
       "date": "20260716",
@@ -1412,8 +1412,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": 1.3,
       "chinext": 4.35,
       "sse50": 5.64,
-      "other": 0.34,
-      "total": 95.17
+      "other": 0.32,
+      "total": 95.15
     },
     {
       "date": "20260713",
@@ -1431,7 +1431,7 @@ window.WIDEBASE_NETFLOW = {
     {
       "date": "20260710",
       "stale": false,
-      "hs300": 0.32,
+      "hs300": 0.28,
       "csi1000": -51.37,
       "csi500": -17.55,
       "star50": 21.42,
@@ -1439,7 +1439,7 @@ window.WIDEBASE_NETFLOW = {
       "chinext": 0.72,
       "sse50": -5.45,
       "other": -0.24,
-      "total": -54.34
+      "total": -54.38
     },
     {
       "date": "20260709",
@@ -1498,13 +1498,13 @@ window.WIDEBASE_NETFLOW = {
       "stale": false,
       "hs300": -194.52,
       "csi1000": 4.75,
-      "csi500": -3.1,
+      "csi500": -3.14,
       "star50": 6.74,
       "csia500": -1.25,
       "chinext": -4.22,
       "sse50": -4.19,
       "other": -3.73,
-      "total": -199.52
+      "total": -199.56
     },
     {
       "date": "20260702",
@@ -1631,10 +1631,10 @@ window.WIDEBASE_NETFLOW = {
       "csi500": 1.15,
       "star50": -26.08,
       "csia500": -3.32,
-      "chinext": 0.97,
+      "chinext": 0.93,
       "sse50": -1.82,
       "other": -0.81,
-      "total": -118.28
+      "total": -118.32
     },
     {
       "date": "20260617",
@@ -1698,8 +1698,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": 1.76,
       "chinext": 6.24,
       "sse50": 6.75,
-      "other": 1.93,
-      "total": 43.41
+      "other": 1.97,
+      "total": 43.45
     },
     {
       "date": "20260610",
@@ -1737,8 +1737,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": 5.32,
       "chinext": 6.91,
       "sse50": 13.16,
-      "other": 0.15,
-      "total": 166.1
+      "other": 0.19,
+      "total": 166.14
     },
     {
       "date": "20260605",
@@ -2010,8 +2010,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": -2.07,
       "chinext": 2.56,
       "sse50": -39.13,
-      "other": -1.04,
-      "total": -239.8
+      "other": -1.0,
+      "total": -239.76
     },
     {
       "date": "20260507",
@@ -2036,8 +2036,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": 1.17,
       "chinext": -8.86,
       "sse50": -28.12,
-      "other": -0.73,
-      "total": -127.66
+      "other": -0.75,
+      "total": -127.68
     },
     {
       "date": "20260430",
@@ -2075,8 +2075,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": -4.11,
       "chinext": -3.58,
       "sse50": -26.4,
-      "other": 0.82,
-      "total": -143.4
+      "other": 0.86,
+      "total": -143.36
     },
     {
       "date": "20260427",
@@ -2088,8 +2088,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": -9.74,
       "chinext": 5.71,
       "sse50": -19.63,
-      "other": 0.04,
-      "total": -168.56
+      "other": 0.02,
+      "total": -168.58
     },
     {
       "date": "20260424",
@@ -2283,8 +2283,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": -2.62,
       "chinext": -2.71,
       "sse50": 3.29,
-      "other": -0.08,
-      "total": 31.27
+      "other": -0.06,
+      "total": 31.29
     },
     {
       "date": "20260402",
@@ -2309,8 +2309,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": 1.03,
       "chinext": -11.29,
       "sse50": -0.37,
-      "other": 0.17,
-      "total": -21.34
+      "other": 0.14,
+      "total": -21.37
     },
     {
       "date": "20260331",
@@ -2322,8 +2322,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": -3.85,
       "chinext": 9.79,
       "sse50": -7.0,
-      "other": -0.2,
-      "total": 11.92
+      "other": -0.18,
+      "total": 11.94
     },
     {
       "date": "20260330",
@@ -2335,8 +2335,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": -13.31,
       "chinext": 5.74,
       "sse50": -5.18,
-      "other": 0.29,
-      "total": -61.6
+      "other": 0.27,
+      "total": -61.62
     },
     {
       "date": "20260327",
@@ -2348,8 +2348,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": -3.33,
       "chinext": -2.43,
       "sse50": -1.99,
-      "other": 0.4,
-      "total": 15.26
+      "other": 0.42,
+      "total": 15.28
     },
     {
       "date": "20260326",
@@ -2426,8 +2426,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": -10.32,
       "chinext": 7.18,
       "sse50": 0.11,
-      "other": -2.35,
-      "total": 20.8
+      "other": -2.33,
+      "total": 20.82
     },
     {
       "date": "20260318",
@@ -2476,10 +2476,10 @@ window.WIDEBASE_NETFLOW = {
       "csi500": 3.0,
       "star50": 2.54,
       "csia500": 6.71,
-      "chinext": -0.31,
+      "chinext": -0.34,
       "sse50": 6.69,
       "other": -0.07,
-      "total": 24.67
+      "total": 24.64
     },
     {
       "date": "20260312",
@@ -2504,8 +2504,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": -10.88,
       "chinext": -14.35,
       "sse50": -3.25,
-      "other": -0.49,
-      "total": -101.04
+      "other": -0.51,
+      "total": -101.06
     },
     {
       "date": "20260310",
@@ -2517,8 +2517,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": -4.29,
       "chinext": -25.97,
       "sse50": 7.77,
-      "other": -0.92,
-      "total": -34.88
+      "other": -0.94,
+      "total": -34.9
     },
     {
       "date": "20260309",
@@ -2538,18 +2538,18 @@ window.WIDEBASE_NETFLOW = {
       "stale": false,
       "hs300": 1.4,
       "csi1000": 0.8,
-      "csi500": 3.23,
+      "csi500": 3.27,
       "star50": -1.49,
       "csia500": 9.14,
       "chinext": 0.89,
       "sse50": 12.51,
       "other": -0.01,
-      "total": 26.47
+      "total": 26.51
     },
     {
       "date": "20260305",
       "stale": false,
-      "hs300": -17.38,
+      "hs300": -17.42,
       "csi1000": -31.92,
       "csi500": -35.82,
       "star50": -21.23,
@@ -2557,7 +2557,7 @@ window.WIDEBASE_NETFLOW = {
       "chinext": -26.75,
       "sse50": -9.22,
       "other": -0.97,
-      "total": -155.94
+      "total": -155.98
     },
     {
       "date": "20260304",
@@ -2627,7 +2627,7 @@ window.WIDEBASE_NETFLOW = {
     {
       "date": "20260225",
       "stale": false,
-      "hs300": 4.51,
+      "hs300": 4.55,
       "csi1000": 0.16,
       "csi500": 15.98,
       "star50": -10.13,
@@ -2635,20 +2635,20 @@ window.WIDEBASE_NETFLOW = {
       "chinext": -18.41,
       "sse50": 3.13,
       "other": 0.12,
-      "total": -3.01
+      "total": -2.97
     },
     {
       "date": "20260224",
       "stale": false,
-      "hs300": -11.84,
+      "hs300": -11.79,
       "csi1000": -9.58,
       "csi500": 2.66,
       "star50": -0.74,
       "csia500": -4.86,
       "chinext": -8.5,
       "sse50": -2.78,
-      "other": -0.16,
-      "total": -35.8
+      "other": -0.12,
+      "total": -35.71
     },
     {
       "date": "20260213",
@@ -2673,21 +2673,21 @@ window.WIDEBASE_NETFLOW = {
       "csia500": -12.62,
       "chinext": -11.66,
       "sse50": 0.74,
-      "other": -0.43,
-      "total": -15.12
+      "other": -0.45,
+      "total": -15.14
     },
     {
       "date": "20260211",
       "stale": false,
-      "hs300": -8.67,
+      "hs300": -8.63,
       "csi1000": 7.46,
-      "csi500": 4.47,
+      "csi500": 4.43,
       "star50": 1.19,
       "csia500": -4.29,
       "chinext": 10.67,
       "sse50": -4.76,
-      "other": -0.07,
-      "total": 6.0
+      "other": -0.05,
+      "total": 6.02
     },
     {
       "date": "20260210",
@@ -2705,15 +2705,15 @@ window.WIDEBASE_NETFLOW = {
     {
       "date": "20260209",
       "stale": false,
-      "hs300": -0.49,
+      "hs300": -0.44,
       "csi1000": 24.46,
       "csi500": 27.01,
       "star50": -9.92,
       "csia500": -6.15,
       "chinext": -13.13,
       "sse50": -8.31,
-      "other": -0.48,
-      "total": 12.99
+      "other": -0.46,
+      "total": 13.06
     },
     {
       "date": "20260206",
@@ -2803,8 +2803,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": -5.38,
       "chinext": -27.07,
       "sse50": -74.5,
-      "other": 0.97,
-      "total": -505.35
+      "other": 1.01,
+      "total": -505.31
     },
     {
       "date": "20260128",
@@ -2829,8 +2829,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": -3.6,
       "chinext": -20.11,
       "sse50": -51.57,
-      "other": -0.15,
-      "total": -542.9
+      "other": -0.17,
+      "total": -542.92
     },
     {
       "date": "20260126",
@@ -2855,8 +2855,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": -1.46,
       "chinext": 0.83,
       "sse50": -72.54,
-      "other": 0.58,
-      "total": -878.8
+      "other": 0.6,
+      "total": -878.78
     },
     {
       "date": "20260122",
@@ -2881,8 +2881,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": -3.06,
       "chinext": -4.17,
       "sse50": -133.49,
-      "other": 0.23,
-      "total": -1057.95
+      "other": 0.21,
+      "total": -1057.97
     },
     {
       "date": "20260120",
@@ -2985,8 +2985,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": 1.24,
       "chinext": -5.67,
       "sse50": 3.03,
-      "other": 0.3,
-      "total": 69.27
+      "other": 0.23,
+      "total": 69.2
     },
     {
       "date": "20260108",
@@ -3063,8 +3063,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": 6.76,
       "chinext": -0.91,
       "sse50": -6.69,
-      "other": -0.31,
-      "total": 8.17
+      "other": -0.29,
+      "total": 8.19
     },
     {
       "date": "20251229",
@@ -3115,8 +3115,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": 46.24,
       "chinext": 3.07,
       "sse50": 5.52,
-      "other": 1.71,
-      "total": 79.61
+      "other": 1.73,
+      "total": 79.63
     },
     {
       "date": "20251223",
@@ -3154,13 +3154,13 @@ window.WIDEBASE_NETFLOW = {
       "csia500": 16.33,
       "chinext": 6.84,
       "sse50": 11.55,
-      "other": 0.91,
-      "total": 48.94
+      "other": 0.87,
+      "total": 48.9
     },
     {
       "date": "20251218",
       "stale": false,
-      "hs300": 4.74,
+      "hs300": 4.78,
       "csi1000": -3.39,
       "csi500": 4.84,
       "star50": 6.11,
@@ -3168,7 +3168,7 @@ window.WIDEBASE_NETFLOW = {
       "chinext": 19.97,
       "sse50": -1.6,
       "other": -0.04,
-      "total": 54.03
+      "total": 54.07
     },
     {
       "date": "20251217",
@@ -3219,13 +3219,13 @@ window.WIDEBASE_NETFLOW = {
       "csia500": 17.25,
       "chinext": 6.76,
       "sse50": 8.88,
-      "other": 0.98,
-      "total": 109.86
+      "other": 0.99,
+      "total": 109.87
     },
     {
       "date": "20251211",
       "stale": false,
-      "hs300": -10.32,
+      "hs300": -10.28,
       "csi1000": -4.02,
       "csi500": -0.3,
       "star50": 10.35,
@@ -3233,7 +3233,7 @@ window.WIDEBASE_NETFLOW = {
       "chinext": -5.42,
       "sse50": 6.07,
       "other": -0.23,
-      "total": 3.48
+      "total": 3.52
     },
     {
       "date": "20251210",
@@ -3297,8 +3297,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": 7.02,
       "chinext": -0.14,
       "sse50": 4.37,
-      "other": -0.29,
-      "total": 26.04
+      "other": -0.27,
+      "total": 26.06
     },
     {
       "date": "20251203",
@@ -3310,8 +3310,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": 10.93,
       "chinext": 0.45,
       "sse50": -5.31,
-      "other": 0.47,
-      "total": 16.49
+      "other": 0.49,
+      "total": 16.51
     },
     {
       "date": "20251202",
@@ -3323,8 +3323,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": 2.07,
       "chinext": -0.79,
       "sse50": -1.97,
-      "other": 0.0,
-      "total": -15.55
+      "other": -0.04,
+      "total": -15.59
     },
     {
       "date": "20251201",
@@ -3342,15 +3342,15 @@ window.WIDEBASE_NETFLOW = {
     {
       "date": "20251128",
       "stale": false,
-      "hs300": -1.86,
+      "hs300": -1.82,
       "csi1000": -1.56,
       "csi500": 0.3,
       "star50": -5.95,
       "csia500": 0.3,
       "chinext": 0.97,
       "sse50": 4.17,
-      "other": -1.36,
-      "total": -4.99
+      "other": -1.38,
+      "total": -4.97
     },
     {
       "date": "20251127",
@@ -3370,13 +3370,13 @@ window.WIDEBASE_NETFLOW = {
       "stale": false,
       "hs300": -27.49,
       "csi1000": -8.05,
-      "csi500": -19.22,
+      "csi500": -19.19,
       "star50": -19.78,
       "csia500": -5.45,
       "chinext": -29.05,
       "sse50": -0.36,
       "other": -2.7,
-      "total": -112.1
+      "total": -112.07
     },
     {
       "date": "20251125",
@@ -3427,8 +3427,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": -0.24,
       "chinext": 3.28,
       "sse50": 1.79,
-      "other": -0.23,
-      "total": 19.23
+      "other": -0.27,
+      "total": 19.19
     },
     {
       "date": "20251119",
@@ -3453,8 +3453,8 @@ window.WIDEBASE_NETFLOW = {
       "csia500": 1.01,
       "chinext": 11.86,
       "sse50": -3.71,
-      "other": 0.93,
-      "total": 17.4
+      "other": 0.91,
+      "total": 17.38
     },
     {
       "date": "20251117",
@@ -3487,13 +3487,13 @@ window.WIDEBASE_NETFLOW = {
       "stale": false,
       "hs300": -9.87,
       "csi1000": 4.26,
-      "csi500": 2.84,
+      "csi500": 2.87,
       "star50": -3.93,
       "csia500": -5.31,
       "chinext": -14.74,
       "sse50": 3.22,
       "other": -0.66,
-      "total": -24.19
+      "total": -24.16
     },
     {
       "date": "20251112",
@@ -3524,15 +3524,15 @@ window.WIDEBASE_NETFLOW = {
     {
       "date": "20251110",
       "stale": false,
-      "hs300": -3.18,
+      "hs300": -3.14,
       "csi1000": -0.52,
-      "csi500": -0.95,
+      "csi500": -0.92,
       "star50": 5.86,
       "csia500": 2.09,
       "chinext": 9.82,
       "sse50": -0.29,
       "other": -0.5,
-      "total": 12.33
+      "total": 12.4
     },
     {
       "date": "20251107",
@@ -3565,13 +3565,13 @@ window.WIDEBASE_NETFLOW = {
       "stale": false,
       "hs300": -8.3,
       "csi1000": 1.91,
-      "csi500": -0.04,
+      "csi500": -0.07,
       "star50": 2.87,
       "csia500": 6.75,
       "chinext": 0.8,
       "sse50": 2.61,
       "other": -0.21,
-      "total": 6.39
+      "total": 6.36
     },
     {
       "date": "20251104",

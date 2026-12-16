@@ -266,10 +266,14 @@ def build_widebase_netflow(items, shares_history, today_str):
             col = code_col[code]
             col_compared[col] += 1
             ds = s - prev_row[code]
-            # 份额变动阈值 0.01 亿份（100 万份），过滤浮点噪声，仅用于“份额源是否日更”的判定
-            if abs(ds) < 0.01:
+            # 双阈值：
+            #  - >=0.01 亿份（100 万份）才计入「份额已日更」样本，仅用于 stale 判定，语义保持不变；
+            #  - >=0.0001 亿份（1 万份）即计入净流入金额，避免单只标的小额真实变动
+            #    （如上证50 仅 510050 一只，差值 0.009 亿份 ≈ ±0.03 亿元）被直接抹成 0.00。
+            if abs(ds) >= 0.01:
+                changed += 1
+            if abs(ds) < 1e-4:
                 continue
-            changed += 1
             px = price_hist.get(code, {}).get(d) or price_hist.get(code, {}).get(prev_date)
             if not px:
                 missing_price += 1
