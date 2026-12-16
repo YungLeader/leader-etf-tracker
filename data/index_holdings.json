@@ -19,8 +19,8 @@
       "index_mktcap": 142296.2,
       "close": 2359.21,
       "ratio": 1.221,
-      "ratio_2m": 0.514,
-      "chg_bp": 70.6
+      "ratio_2m": 0.516,
+      "chg_bp": 70.4
     },
     {
       "name": "沪深300",
@@ -41,8 +41,8 @@
       "index_mktcap": 120589.9,
       "close": 6192.54,
       "ratio": 0.943,
-      "ratio_2m": 0.303,
-      "chg_bp": 64.0
+      "ratio_2m": 0.3,
+      "chg_bp": 64.3
     },
     {
       "name": "中证500",
@@ -52,8 +52,8 @@
       "index_mktcap": 142433.6,
       "close": 6562.12,
       "ratio": 0.849,
-      "ratio_2m": 0.389,
-      "chg_bp": 46.0
+      "ratio_2m": 0.374,
+      "chg_bp": 47.5
     },
     {
       "name": "上证50",

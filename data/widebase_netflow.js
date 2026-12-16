@@ -1,5 +1,5 @@
 window.WIDEBASE_NETFLOW = {
-  "generated_at": "2026-12-16 23:05:35",
+  "generated_at": "2026-12-16 23:57:38",
   "trade_date": "20261216",
   "unit": "亿元",
   "columns": [
@@ -40,54 +40,54 @@ window.WIDEBASE_NETFLOW = {
     {
       "date": "20261216",
       "stale": false,
-      "hs300": 7.62,
-      "csi1000": 55.7,
-      "csi500": 18.51,
+      "hs300": 9.47,
+      "csi1000": 68.16,
+      "csi500": 42.34,
       "star50": 33.37,
-      "csia500": 0.93,
-      "chinext": null,
+      "csia500": 0.77,
+      "chinext": -5.19,
       "sse50": 0.0,
-      "other": -0.46,
-      "total": 115.67
+      "other": 0.0,
+      "total": 148.92
     },
     {
       "date": "20261215",
       "stale": false,
       "hs300": 5.11,
-      "csi1000": 22.11,
-      "csi500": 10.36,
+      "csi1000": 25.06,
+      "csi500": 25.69,
       "star50": 25.41,
-      "csia500": -0.03,
-      "chinext": null,
+      "csia500": -0.06,
+      "chinext": 1.0,
       "sse50": 0.0,
-      "other": -0.41,
-      "total": 62.55
+      "other": -0.38,
+      "total": 81.83
     },
     {
       "date": "20261214",
       "stale": false,
-      "hs300": 1.82,
-      "csi1000": -11.48,
-      "csi500": -14.23,
+      "hs300": 0.85,
+      "csi1000": -14.05,
+      "csi500": -14.9,
       "star50": 60.57,
-      "csia500": -0.06,
-      "chinext": null,
+      "csia500": -1.39,
+      "chinext": 18.82,
       "sse50": -1.96,
-      "other": -0.53,
-      "total": 34.13
+      "other": -0.91,
+      "total": 47.03
     },
     {
       "date": "20261211",
       "stale": false,
-      "hs300": 20.95,
-      "csi1000": 58.94,
-      "csi500": 22.85,
+      "hs300": 22.29,
+      "csi1000": 60.21,
+      "csi500": 27.16,
       "star50": 49.87,
-      "csia500": 0.46,
-      "chinext": null,
+      "csia500": 11.37,
+      "chinext": 46.97,
       "sse50": 6.38,
-      "other": -1.6,
-      "total": 157.85
+      "other": -1.44,
+      "total": 222.81
     },
     {
       "date": "20261210",
