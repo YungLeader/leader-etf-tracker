@@ -303,18 +303,37 @@ def main():
         target = trade_date
     today = fetch_em_today(codes)
     if today:
-        ex.setdefault(target, {}).update(today)
-        # 沪市用上交所官方值校正
+        # 【2026-12-16 修正·口径判定】东财 f84 收盘后返回的往往是上一交易日份额
+        # （已验证：12-16 接口值 250.0627/599.3239 == 12-15 上交所官方值，17 只全中）。
+        # 若直接写入 target 会把旧值打上今日标签。故先与上一交易日登记值比对，
+        # 吻合率 >= 80% 即判定为 T-1 口径，归入上一交易日；否则视为当日真值。
+        prev_keys = sorted([d for d in ex.keys() if d < target])
+        prev_ref = ex.get(prev_keys[-1]) or {} if prev_keys else {}
+        common = [k for k in today if k in prev_ref and prev_ref[k]]
+        same = [k for k in common if abs(today[k] - prev_ref[k]) < 1e-6]
+        is_t_minus_1 = bool(common) and len(same) / len(common) >= 0.8
+        if is_t_minus_1:
+            tgt = prev_keys[-1]
+            ex.setdefault(tgt, {})
+            for k, v in today.items():
+                if not ex[tgt].get(k):
+                    ex[tgt][k] = v
+            print('东财接口为 T-1 口径（%d/%d 只与 %s 吻合），已归入 %s，不写入 %s'
+                  % (len(same), len(common), tgt, tgt, target))
+        else:
+            ex.setdefault(target, {}).update(today)
+        # 沪市用上交所官方值校正当日
         try:
             sse = fetch_sse_day(to_hyphen(target))
             if sse:
+                ex.setdefault(target, {})
                 ex[target].update({k: v for k, v in sse.items() if k in codes})
                 print('上交所官方校正 %d 只' % len([k for k in sse if k in codes]))
         except Exception as e:
-            print('上交所当日校正失败（沿用东财值）: %s' % e)
+            print('上交所当日校正失败: %s' % e)
         save_ex(ex)
-        print('✅ 真实份额已写入 %s（%d 只，累计 %d 个交易日）'
-              % (target, len(today), len([d for d in ex if len(ex[d]) >= max(10, len(NEEDED) * 0.5)])))
+        print('✅ 真实份额已写入（当日 %s 共 %d 只，累计 %d 个交易日）'
+              % (target, len(ex.get(target) or {}), len([d for d in ex if len(ex[d]) >= max(10, len(NEEDED) * 0.5)])))
 
     # 3) 计算指标
     scale = build_scale(snap, ex, target_date=target)

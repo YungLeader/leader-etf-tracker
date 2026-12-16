@@ -949,35 +949,79 @@ def main():
     
     # 自动将今日全部标的的最新份额记录追加到 shares_history（core 20 只 + 观察池，供宽基矩阵按大类聚合）
     sh_hist = snapshot.get('shares_history', {})
+
+    # 【2026-12-16 修正·份额口径归一】行情接口（腾讯第72字段 / 东财 f84）在收盘后返回的
+    # 仍是「上一交易日」份额——已用上交所官方报表交叉验证：12-16 接口值 250.0627/599.3239
+    # 与 12-15 官方值完全一致（17 只全中）。因此直接把接口值打上今日标签等于制造假数据。
+    # 现改为：① 沪市取上交所官方当日报表真值写入今日；② 深市无当日官方源，接口值按
+    # T-1 口径归入上一交易日，今日留空；③ 两者都拿不到即留空，绝不沿用/推算。
+    try:
+        sys.path.insert(0, REPO_DIR)
+        from exchange_shares import fetch_sse_day as _fetch_sse_day
+        _sse_today = _fetch_sse_day(today_dash) or {}
+    except Exception as _e:
+        _sse_today = {}
+        print(f"[WARN] 上交所官方当日份额获取失败: {_e}")
+    if _sse_today:
+        _fixed = 0
+        for it in items:
+            _c = it['code']
+            if _sse_today.get(_c):
+                it['shares_yi'] = round(float(_sse_today[_c]), 4)
+                _fixed += 1
+        print(f"[份额] 沪市按上交所官方当日真值校正 {_fixed} 只（{today_dash}）")
+    else:
+        print(f"[WARN] 上交所 {today_dash} 官方份额暂未发布，沪市今日份额留空")
+
+    _prev_dates_all = sorted([d for d in sh_hist.keys() if d < today_str])
+    _prev_key = _prev_dates_all[-1] if _prev_dates_all else None
+    if _prev_key:
+        _sz_fill = {}
+        for it in items:
+            _c = it['code']
+            if not _c.startswith('159'):
+                continue
+            if _c in (sh_hist.get(_prev_key) or {}):
+                continue
+            if it.get('shares_yi', 0) > 0:
+                _sz_fill[_c] = round(it['shares_yi'], 4)
+        if _sz_fill:
+            _mp = dict(sh_hist.get(_prev_key) or {})
+            _mp.update(_sz_fill)
+            sh_hist[_prev_key] = _mp
+            print(f"[份额] 深市 {len(_sz_fill)} 只按接口 T-1 口径归入 {_prev_key}（非今日）")
+
     core_day_shares = {}
     watch_day_shares = {}
     for it in items:
         c = it['code']
         s_yi = it.get('shares_yi', 0.0)
+        if c.startswith('159'):
+            continue  # 深市今日无官方真值，留空
         if s_yi > 0:
             if it.get('group') == 'core':
                 core_day_shares[c] = round(s_yi, 4)
             else:
                 watch_day_shares[c] = round(s_yi, 4)
-    # 份额延续：个别标的当日抓取失败（shares_yi<=0）时沿用上一交易日份额，
-    # 避免 shares_history 序列出现断档——断档会让宽基净流入矩阵按「同日可比」规则
-    # 丢掉该标的，表现为某宽基列的当日值凭空变成 null
+    # 【2026-12-16 修正·数据真实性红线】取消"份额沿用上一日值写入今日"的兜底：
+    #   旧逻辑把上一交易日份额直接写进 today_str，等于给旧数据打上今日标签，
+    #   既造成虚假"份额零变动"（进而使宽基净流入矩阵判定 stale 整行置空），
+    #   也违反"不得用旧值/估算值冒充当日真实值"的硬要求。
+    #   现改为：当日无真实抓取份额即留空，仅在日志如实披露缺口标的，供人工用
+    #   交易所官方报表（沪市 COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L）或
+    #   腾讯行情第 72 字段补真实值。
     prev_dates = sorted([d for d in sh_hist.keys() if d < today_str])
     if prev_dates:
         prev_shares = sh_hist.get(prev_dates[-1]) or {}
-        carried = 0
+        missing = []
         for it in items:
             c = it['code']
             if c in core_day_shares or c in watch_day_shares:
                 continue
             if prev_shares.get(c):
-                if it.get('group') == 'core':
-                    core_day_shares[c] = prev_shares[c]
-                else:
-                    watch_day_shares[c] = prev_shares[c]
-                carried += 1
-        if carried:
-            print(f"ℹ️ 份额延续: {carried} 只标的当日无新抓取份额，按上一交易日 ({prev_dates[-1]}) 值延续")
+                missing.append(c)
+        if missing:
+            print(f"[WARN] 份额缺口: {len(missing)} 只标的当日无真实抓取份额，已留空不沿用旧值 -> {', '.join(missing)}")
     if core_day_shares:
         sh_hist[today_str] = core_day_shares
     if watch_day_shares:
