@@ -8,8 +8,8 @@
     "name": "中证全指",
     "float_mktcap": 866532.3
   },
-  "ratio_26": 1.597,
-  "ratio_top4": 0.655,
+  "ratio_26": 1.61,
+  "ratio_top4": 0.656,
   "items": [
     {
       "name": "创业板指",
@@ -26,34 +26,34 @@
       "name": "沪深300",
       "code": "sh000300",
       "etf_count": 6,
-      "etf_mktcap": 5838.0,
+      "etf_mktcap": 5845.6,
       "index_mktcap": 520077.6,
       "close": 3995.2,
-      "ratio": 1.123,
+      "ratio": 1.124,
       "ratio_2m": 0.521,
-      "chg_bp": 60.2
+      "chg_bp": 60.3
     },
     {
       "name": "中证1000",
       "code": "sh000852",
       "etf_count": 4,
-      "etf_mktcap": 1081.4,
+      "etf_mktcap": 1137.1,
       "index_mktcap": 120589.9,
       "close": 6192.54,
-      "ratio": 0.897,
+      "ratio": 0.943,
       "ratio_2m": 0.303,
-      "chg_bp": 59.4
+      "chg_bp": 64.0
     },
     {
       "name": "中证500",
       "code": "sh000905",
       "etf_count": 3,
-      "etf_mktcap": 1190.7,
+      "etf_mktcap": 1209.2,
       "index_mktcap": 142433.6,
       "close": 6562.12,
-      "ratio": 0.836,
+      "ratio": 0.849,
       "ratio_2m": 0.389,
-      "chg_bp": 44.7
+      "chg_bp": 46.0
     },
     {
       "name": "上证50",
