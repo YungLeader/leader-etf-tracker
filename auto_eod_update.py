@@ -503,7 +503,7 @@ def fetch_official_all_a_float_mktcap(date_dash):
               f'&TABKEY=tab1&txtQueryDate={date_dash}')
     body = None
     try:
-        body = subprocess.run(['curl', '-s', '--compressed', '-m', '25',
+        body = subprocess.run(['curl', '-s', '--compressed', '--noproxy', '*', '-m', '25',
                                '-H', f'User-Agent: {ua}',
                                '-H', 'Referer: https://www.szse.cn/market/overview/index.html',
                                '-H', 'Accept: application/json, text/javascript, */*; q=0.01',
