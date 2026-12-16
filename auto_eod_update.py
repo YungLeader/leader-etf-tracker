@@ -913,24 +913,14 @@ def main():
             it['turnover'] = q['turnover']
             it['mktcap_yi'] = round(q['mktcap_yi'], 2)
             # 腾讯第72字段返回总份数（单位：份），转换为亿份
+            # 【2026-12-16 修正】取消"变化<0.1% 即判定停更 → 换手率推算"的 Fallback：
+            #   该判定把正常的小额份额变动误判为停更，用推算值覆盖接口返回的真实份额，
+            #   违反数据真实性红线。现改为：字段有效(>0) 即直接采用接口真实份额；
+            #   字段缺失时沿用上一真实值并告警留痕，绝不推算。
             if q.get('shares', 0) > 0:
-                new_shares_yi = round(q['shares'] / 1e8, 4)
-                old_shares_yi = it.get('shares_yi', 0.0)
-                # 检测腾讯份额字段是否停更（变化 < 0.1%）
-                if old_shares_yi > 0 and abs(new_shares_yi - old_shares_yi) < old_shares_yi * 0.001:
-                    # 腾讯停更，用换手率法 Fallback：份额 = 成交额(亿) / 换手率 / 当日清算单位净值
-                    if q.get('turnover', 0) > 0 and q.get('amount_yi', 0) > 0:
-                        nav_fallback = it.get('nav', q.get('price', new_shares_yi))  # 優先用清算单位净值
-                        price = q.get('price', 0)
-                        if price > 0 and q['turnover'] > 0:
-                            scale_yi = q['amount_yi'] / (q['turnover'] / 100.0)
-                            fb_shares = round(scale_yi / price, 4)
-                            if fb_shares > old_shares_yi * 0.5:  # 合理性检查
-                                it['shares_yi'] = fb_shares
-                                print(f"  [Fallback] {it.get('code')} 腾讯停更，用换手率推算份额: {old_shares_yi}亿→{fb_shares}亿")
-                    # 如果 fallback 也失败则保留旧值
-                else:
-                    it['shares_yi'] = new_shares_yi
+                it['shares_yi'] = round(q['shares'] / 1e8, 4)
+            else:
+                print(f"  [WARN] {it.get('code')} 腾讯份额字段缺失，沿用上一真实值 {it.get('shares_yi')}亿（不推算）")
             it['ts'] = q['ts']
             it['date'] = today_str
             
