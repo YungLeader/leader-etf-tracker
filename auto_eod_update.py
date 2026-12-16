@@ -881,8 +881,13 @@ def main():
     with open(SNAPSHOT_PATH, 'r', encoding='utf-8') as f:
         content = f.read()
 
-    prefix = "window.SNAPSHOT = "
-    snapshot = json.loads(content.split(prefix)[1].rstrip().rstrip(';'))
+    # 兼容 `window.SNAPSHOT = {...}` 与 `window.SNAPSHOT={...}` 两种写盘格式
+    # （2026-12-11 起序列化去掉了等号后的空格，旧的 split 解析会 IndexError，导致 EOD 每日 15:35 崩溃）
+    m = re.search(r'window\.SNAPSHOT\s*=\s*(\{.*\})\s*;?\s*$', content, re.S)
+    if not m:
+        print("[ERROR] snapshot.js 解析失败：未匹配到 window.SNAPSHOT，请检查写盘格式是否再次变更")
+        sys.exit(1)
+    snapshot = json.loads(m.group(1))
     items = snapshot.get('items', [])
     tcodes = [it['tcode'] for it in items if 'tcode' in it]
     
