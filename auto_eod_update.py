@@ -80,6 +80,20 @@ INDEX_QUOTE_CODES = {
     '创业板指': 'sz399006',
 }
 ALL_A_QUOTE_CODE = 'sh000985'          # 中证全指，作全A市值代理口径
+
+# 26只ETF占比分母口径元信息（写入 macro_daily_history.json，供前端标注与审计）
+# 2025-12-31 起分母改用沪深交易所官方日频 A 股流通市值合计；此前为腾讯中证全指(000985)实时流通市值代理口径。
+DENOM_BASIS_META = {
+    'basis': 'sse_szse_official_float_mktcap',
+    'label': '沪深交易所官方A股流通市值合计（沪市A股+科创板+深市股票，单位亿元）',
+    'since': '2025-12-31',
+    'legacy_before': '腾讯行情中证全指(000985)实时流通市值（代理口径）',
+    'gap_between_bases': '两口径系统性差异约 1.5%（官方口径更大，占比略低）',
+    'sources': {
+        'sse': 'query.sse.com.cn COMMON_SSE_SJ_GPSJ_CJGK_MRGK_C, PRODUCT_CODE=01,03, NEGO_VALUE',
+        'szse': 'www.szse.cn 1803_sczm tab1, 证券类别=股票, ltsz',
+    },
+}
 INDEX_HOLDINGS_JSON = os.path.join(DATA_DIR, 'index_holdings.json')
 INDEX_2M_LOOKBACK_DAYS = 60            # 近两月变动的回溯自然日数
 
@@ -451,10 +465,76 @@ def fetch_index_mktcaps(codes=None):
     return out
 
 
+def fetch_official_all_a_float_mktcap(date_dash):
+    """抓取沪深交易所官方日频 A 股流通市值合计（亿元）。
+
+    沪市：主板A(01) + 科创板(03) 的 NEGO_VALUE（流通市值）之和
+    深市：市场总貌「证券类别=股票」行 ltsz（流通市值）
+    返回 (total, detail)。任一市场取数失败返回 (None, detail)，由调用方沿用上一有效值；
+    严禁回退腾讯 000985 代理值，避免新旧口径混用导致曲线断裂且不可审计。
+    """
+    import subprocess
+    detail = {'date': date_dash, 'sse': None, 'szse': None}
+    ua = ('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 '
+          '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36')
+
+    # 沪市
+    try:
+        url = ('https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_SJ_GPSJ_CJGK_MRGK_C'
+               f'&PRODUCT_CODE=01,03&type=inParams&SEARCH_DATE={date_dash}')
+        req = urllib.request.Request(url, headers={
+            'User-Agent': ua, 'Referer': 'https://www.sse.com.cn/market/stockdata/overview/day/'})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            j = json.loads(resp.read().decode('utf-8', 'ignore'))
+        got = {}
+        for r in j.get('result', []):
+            c, v = r.get('PRODUCT_CODE'), r.get('NEGO_VALUE')
+            if c in ('01', '03') and v not in (None, '', '-'):
+                got[c] = float(v)
+        if len(got) == 2:
+            detail['sse'] = round(got['01'] + got['03'], 2)
+        else:
+            print(f'[WARN] 上交所流通市值字段不完整 {date_dash}: {got}')
+    except Exception as e:
+        print(f'[WARN] 上交所流通市值抓取异常 {date_dash}: {type(e).__name__}: {e}')
+
+    # 深市（用 curl 规避 urllib TLS 被拒）
+    url_sz = ('https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1803_sczm'
+              f'&TABKEY=tab1&txtQueryDate={date_dash}')
+    body = None
+    try:
+        body = subprocess.run(['curl', '-s', '--compressed', '-m', '25',
+                               '-H', f'User-Agent: {ua}',
+                               '-H', 'Referer: https://www.szse.cn/market/overview/index.html',
+                               '-H', 'Accept: application/json, text/javascript, */*; q=0.01',
+                               '-H', 'X-Requested-With: XMLHttpRequest', url_sz],
+                              capture_output=True, text=True, timeout=35).stdout
+    except Exception as e:
+        print(f'[WARN] 深交所流通市值 curl 异常 {date_dash}: {type(e).__name__}: {e}')
+    try:
+        if body and body.strip().startswith('['):
+            for row in json.loads(body)[0]['data']:
+                if row.get('lbmc') == '股票':
+                    v = (row.get('ltsz') or '').replace(',', '')
+                    if v and v != '-':
+                        detail['szse'] = round(float(v), 2)
+                    break
+        if detail['szse'] is None:
+            print(f'[WARN] 深交所流通市值缺失 {date_dash}')
+    except Exception as e:
+        print(f'[WARN] 深交所流通市值解析异常 {date_dash}: {type(e).__name__}: {e}')
+
+    if detail['sse'] and detail['szse']:
+        return round(detail['sse'] + detail['szse'], 2), detail
+    return None, detail
+
+
 def calc_all26_ratio(items, all_a_float_mktcap):
     """26只ETF合计市值 与 头部4只沪深300ETF 占全A流通市值比重(%)。
 
-    分母 all_a_float_mktcap 由 fetch_index_mktcaps 实时取中证全指(000985)流通市值，
+    分母 all_a_float_mktcap 自 2025-12-31 起改用沪深交易所官方日频 A 股流通市值合计
+    （fetch_official_all_a_float_mktcap）；更早历史为腾讯中证全指(000985)实时流通市值代理口径，
+    两口径系统性差异约 1.5%，切换点由 macro_daily_history.json 的 denominator 元信息标注。
     不再以固定 0.783% 反推（该常数已漂移，实测真实值约 0.646%，会使26只占比系统性虚高约21%）。
     取数缺失时返回 (None, None)，由调用方沿用上一有效值，严禁回退硬编码常数。
     """
@@ -853,7 +933,7 @@ def rebuild_index_html(macro_data, intraday_data, today_dash):
         new_svg26 = f'<svg id="macro26Svg" viewBox="0 0 {w} {h}" style="width:100%;height:{h}px;display:block;">' + ''.join(si26) + '</svg>'
         html = re.sub(r'<svg id="macro26Svg"[^>]*>.*?</svg>', new_svg26, html, flags=re.DOTALL)
 
-        badge26_html = f'<div id="macro26-badge" style="background:#f0fff4;color:#28a745;padding:6px 16px;border-radius:20px;font-weight:800;font-size:14px;border:1px solid #c3e6cb;">\n        当前比重: {ratios_all26[-1]:.3f}% (26只ETF总市值 ÷ 中证全指流通市值)\n      </div>'
+        badge26_html = f'<div id="macro26-badge" style="background:#f0fff4;color:#28a745;padding:6px 16px;border-radius:20px;font-weight:800;font-size:14px;border:1px solid #c3e6cb;">\n        当前比重: {ratios_all26[-1]:.3f}% (26只ETF总市值 ÷ 沪深交易所官方A股流通市值)\n      </div>'
         html = re.sub(r'<div id="macro26-badge"[^>]*>.*?</div>', badge26_html, html, flags=re.DOTALL)
 
         # 更新左轴说明文字
@@ -991,13 +1071,26 @@ def main():
             sh_hist[_prev_key] = _mp
             print(f"[份额] 深市 {len(_sz_fill)} 只按接口 T-1 口径归入 {_prev_key}（非今日）")
 
+    # 【2026-12-16 新增·份额核定值通道】交易所官方报表（沪市）或人工核实的问财数据
+    # （深市）以 shares_override[日期][代码] 形式落库后，此处优先采用，保证当日份额
+    # 有真实来源时不被行情接口的 T-1 值覆盖，也不会因"深市无官方源"而被迫留空。
+    _ov = (snapshot.get('shares_override') or {}).get(today_str) or {}
+    if _ov:
+        _n_ov = 0
+        for it in items:
+            if _ov.get(it['code']):
+                it['shares_yi'] = round(float(_ov[it['code']]), 4)
+                it['shares_src'] = 'override'
+                _n_ov += 1
+        print(f"[份额] 采用已核定当日真值 {_n_ov} 只（{today_str}）")
+
     core_day_shares = {}
     watch_day_shares = {}
     for it in items:
         c = it['code']
         s_yi = it.get('shares_yi', 0.0)
-        if c.startswith('159'):
-            continue  # 深市今日无官方真值，留空
+        if c.startswith('159') and it.get('shares_src') != 'override':
+            continue  # 深市当日无官方/核定真值，留空，等 T+1 接口值归位或人工核定
         if s_yi > 0:
             if it.get('group') == 'core':
                 core_day_shares[c] = round(s_yi, 4)
@@ -1053,9 +1146,10 @@ def main():
     hs300_close = fetch_hs300_close()
     avg_price = fetch_avg_price()
 
-    # 指数市值实时取数（信封：一次请求覆盖全A + 五大指数）
+    # 指数市值实时取数（五大指数卡片仍用腾讯实时；26只ETF占比分母改走交易所官方口径）
     index_mk = fetch_index_mktcaps()
-    all_a_float = index_mk.get(ALL_A_QUOTE_CODE, {}).get('float_mktcap', 0.0)
+    official_denom, denom_detail = fetch_official_all_a_float_mktcap(today_dash)
+    all_a_float = official_denom or 0.0
     ratio_26, ratio_top4 = calc_all26_ratio(items, all_a_float)
     if ratio_26 is None:
         # 取数失败：沿用上一有效真实值，严禁回退硬编码常数
@@ -1063,7 +1157,7 @@ def main():
         _prev4 = [v for v in macro.get('ratios', []) if v]
         ratio_26 = _prev26[-1] if _prev26 else 0.0
         ratio_top4 = _prev4[-1] if _prev4 else 0.0
-        print('[WARN] 全A流通市值取数失败，26只占比与头部4只占比沿用上一有效值')
+        print(f'[WARN] 官方A股流通市值取数失败 {denom_detail}，26只占比与头部4只占比沿用上一有效值')
 
     if hs300_close:
         dates = macro['dates']
@@ -1099,6 +1193,9 @@ def main():
         macro['avg_price_points'] = avg_price_pts
         macro['ratios_all26'] = ratios_all26
         macro['count'] = len(dates)
+        macro['denominator'] = dict(DENOM_BASIS_META)
+        macro['denominator']['last_value_yi'] = round(all_a_float, 2) if all_a_float else None
+        macro['denominator']['last_detail'] = denom_detail
         atomic_write_json(MACRO_PATH, macro)
         print(f"✅ 宏观大底更新: 沪深300={hs300_close} A股平均股价={avg_price} 26只ETF占比={ratio_26}%")
 
