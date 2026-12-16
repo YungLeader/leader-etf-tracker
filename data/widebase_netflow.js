@@ -1,5 +1,5 @@
 window.WIDEBASE_NETFLOW = {
-  "generated_at": "2026-12-16 15:35:18",
+  "generated_at": "2026-12-16 16:46:06",
   "trade_date": "20261216",
   "unit": "亿元",
   "columns": [
@@ -39,16 +39,16 @@ window.WIDEBASE_NETFLOW = {
   "rows": [
     {
       "date": "20261216",
-      "stale": true,
-      "hs300": null,
-      "csi1000": null,
-      "csi500": null,
-      "star50": null,
-      "csia500": null,
+      "stale": false,
+      "hs300": -4.35,
+      "csi1000": 0.73,
+      "csi500": 1.14,
+      "star50": 9.18,
+      "csia500": -0.19,
       "chinext": null,
-      "sse50": null,
-      "other": null,
-      "total": null
+      "sse50": -1.37,
+      "other": 1.69,
+      "total": 6.83
     },
     {
       "date": "20261215",
