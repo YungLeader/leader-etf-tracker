@@ -1,6 +1,6 @@
 window.WIDEBASE_NETFLOW = {
-  "generated_at": "2026-12-17 02:41:38",
-  "trade_date": "20261216",
+  "generated_at": "2026-12-17 15:35:18",
+  "trade_date": "20261217",
   "unit": "亿元",
   "columns": [
     {
@@ -37,6 +37,19 @@ window.WIDEBASE_NETFLOW = {
     }
   ],
   "rows": [
+    {
+      "date": "20261217",
+      "stale": true,
+      "hs300": null,
+      "csi1000": null,
+      "csi500": null,
+      "star50": null,
+      "csia500": null,
+      "chinext": null,
+      "sse50": null,
+      "other": null,
+      "total": null
+    },
     {
       "date": "20261216",
       "stale": false,
@@ -3587,7 +3600,7 @@ window.WIDEBASE_NETFLOW = {
       "total": -88.86
     }
   ],
-  "count": 273,
+  "count": 274,
   "column_start": {
     "hs300": "20251104",
     "csi1000": "20251104",
