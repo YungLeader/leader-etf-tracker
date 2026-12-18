@@ -1,8 +1,7 @@
 window.INTRADAY_HISTORY = {
-  "generated_at": "2026-12-17 16:01:09",
+  "generated_at": "2026-12-18 09:30:31",
   "keep_days": 20,
   "dates": [
-    "2026-11-28",
     "2026-11-29",
     "2026-11-30",
     "2026-12-01",
@@ -21,57 +20,10 @@ window.INTRADAY_HISTORY = {
     "2026-12-14",
     "2026-12-15",
     "2026-12-16",
-    "2026-12-17"
+    "2026-12-17",
+    "2026-12-18"
   ],
   "days": {
-    "2026-11-28": {
-      "date": "2026-11-28",
-      "prev_close": 3482.38,
-      "times": [
-        "09:30"
-      ],
-      "sh_points": [
-        3474.223
-      ],
-      "cy_points": [
-        2426.08
-      ],
-      "prev_close_cy": 2509.43,
-      "scope_20": {
-        "count": 20,
-        "total_today_amount": 0.0,
-        "total_avg20_amount": 613.05,
-        "ratio": 0.0,
-        "peak_time": "09:30",
-        "peak_amount": 0.0,
-        "min_amount": [
-          0.0
-        ],
-        "cum_amount": [
-          0.0
-        ],
-        "base_cum_amount": [
-          2.58
-        ]
-      },
-      "scope_26": {
-        "count": 26,
-        "total_today_amount": 0.0,
-        "total_avg20_amount": 813.97,
-        "ratio": 0.0,
-        "peak_time": "09:30",
-        "peak_amount": 0.0,
-        "min_amount": [
-          0.0
-        ],
-        "cum_amount": [
-          0.0
-        ],
-        "base_cum_amount": [
-          3.42
-        ]
-      }
-    },
     "2026-11-29": {
       "date": "2026-11-29",
       "prev_close": 3482.38,
@@ -30842,6 +30794,54 @@ window.INTRADAY_HISTORY = {
           759.54,
           762.78,
           766.01,
+          769.24
+        ]
+      }
+    },
+    "2026-12-18": {
+      "date": "2026-12-18",
+      "prev_close": 3625.95,
+      "times": [
+        "09:30"
+      ],
+      "sh_points": [
+        3625.946
+      ],
+      "cy_points": [
+        2394.794
+      ],
+      "prev_close_cy": 2397.66,
+      "scope_20": {
+        "count": 20,
+        "total_today_amount": 4.6,
+        "total_avg20_amount": 589.62,
+        "ratio": 0.01,
+        "peak_time": "09:30",
+        "peak_amount": 4.6,
+        "min_amount": [
+          4.6
+        ],
+        "cum_amount": [
+          4.6
+        ],
+        "base_cum_amount": [
+          589.62
+        ]
+      },
+      "scope_26": {
+        "count": 26,
+        "total_today_amount": 6.48,
+        "total_avg20_amount": 769.24,
+        "ratio": 0.01,
+        "peak_time": "09:30",
+        "peak_amount": 6.48,
+        "min_amount": [
+          6.48
+        ],
+        "cum_amount": [
+          6.48
+        ],
+        "base_cum_amount": [
           769.24
         ]
       }
