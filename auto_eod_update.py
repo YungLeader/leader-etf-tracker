@@ -1039,6 +1039,8 @@ def main():
     # 现改为每次更新前先用官方报表核对最近 3 个交易日，缺则补、错则纠；
     # shares_override 中的人工核定值优先级最高，不会被覆盖。
     try:
+        if REPO_DIR not in sys.path:
+            sys.path.insert(0, REPO_DIR)
         from exchange_shares import reconcile_recent as _reconcile
         _recon = _reconcile(snapshot, days=3)
         sh_hist = snapshot.get('shares_history', {})
