@@ -141,6 +141,63 @@ def backfill_sse(dates, ex, only_missing=True):
     return done
 
 
+def reconcile_recent(snap, days=5, verbose=True):
+    """【T+1 份额回补】用上交所官方报表核对最近 days 个交易日的沪市份额：
+    缺则补、错则纠；深市仅在 ex 已有经核实值时同步回 shares_history（绝不新造来源）。
+    优先级：shares_override（人工核定）> 上交所官方 > 既有值。
+    会就地修改 snap['shares_history'] 与 data/exchange_shares.json，返回报告。"""
+    sh = snap.get('shares_history') or {}
+    items = snap.get('items') or []
+    codes = [it['code'] for it in items]
+    sse_codes = [c for c in codes if not c.startswith('159')]
+    ov = snap.get('shares_override') or {}
+    ex = load_ex()
+    report = {'days': [], 'filled': {}, 'fixed': {}, 'no_official': [], 'fetch_error': []}
+    for d in sorted(sh.keys())[-days:]:
+        iso = to_hyphen(d)
+        try:
+            off = fetch_sse_day(iso)
+        except Exception as e:
+            report['fetch_error'].append([d, str(e)[:120]])
+            continue
+        if not off:
+            report['no_official'].append(d)
+            continue
+        cur = dict(sh.get(d) or {})
+        day_ov = ov.get(d) or {}
+        filled, fixed = {}, {}
+        for c in sse_codes:
+            v = off.get(c)
+            if not v or day_ov.get(c):
+                continue
+            old = cur.get(c)
+            nv = round(float(v), 4)
+            if old is None:
+                filled[c] = nv
+                cur[c] = nv
+            elif abs(float(old) - nv) > 1e-6:
+                fixed[c] = [old, nv]
+                cur[c] = nv
+        exd = ex.get(d) or {}
+        for c in codes:
+            if c.startswith('159') and exd.get(c) and cur.get(c) is None:
+                cur[c] = round(float(exd[c]), 4)
+        if cur:
+            sh[d] = cur
+        ex.setdefault(d, {})
+        ex[d].update(cur)
+        report['days'].append(d)
+        if filled:
+            report['filled'][d] = filled
+        if fixed:
+            report['fixed'][d] = fixed
+        if verbose and (filled or fixed):
+            print('  [回补] %s 补齐 %d 只、纠正 %d 只' % (d, len(filled), len(fixed)))
+    snap['shares_history'] = sh
+    save_ex(ex)
+    return report
+
+
 def load_snapshot():
     with open(SNAP_JS, encoding='utf-8') as f:
         s = f.read()
@@ -280,6 +337,19 @@ def main():
     codes = [it['code'] for it in items]
     NEEDED.update(codes)
     trade_date = snap.get('trade_date') or datetime.now().strftime('%Y%m%d')
+    # 0) T+1 份额回补：每次运行先用上交所官方报表核对最近 3 个交易日（缺则补、错则纠）
+    try:
+        _rep = reconcile_recent(snap, days=3)
+        if _rep['filled'] or _rep['fixed']:
+            print('✅ T+1 回补：补齐 %s；纠正 %s'
+                  % (','.join(_rep['filled']) or '—', ','.join(_rep['fixed']) or '—'))
+        if _rep['no_official']:
+            print('⚠️ 官方报表仍未发布，留待下次回补：%s' % ','.join(_rep['no_official']))
+        if _rep['fetch_error']:
+            print('⚠️ 官方报表抓取失败：%s' % _rep['fetch_error'])
+    except Exception as _e:
+        print('[WARN] T+1 回补失败: %s' % _e)
+
     ex = load_ex()
     # 清理历史遗留的全市场数据，只保留在册标的
     for d in list(ex.keys()):
@@ -309,13 +379,18 @@ def main():
         # （已验证：12-16 接口值 250.0627/599.3239 == 12-15 上交所官方值，17 只全中）。
         # 若直接写入 target 会把旧值打上今日标签。故先与上一交易日登记值比对，
         # 吻合率 >= 80% 即判定为 T-1 口径，归入上一交易日；否则视为当日真值。
-        prev_keys = sorted([d for d in ex.keys() if d < target])
-        prev_ref = ex.get(prev_keys[-1]) or {} if prev_keys else {}
+        # 【2026-12-21 修正】上一交易日必须取自 shares_history 的交易日序列。
+        # 原先用 ex 的键找 prev：当 ex 缺某一日时（12-17 上交所官方未发布即缺）会退到
+        # 更早的 12-16，于是 12-17 的真实份额被误判成"当日"写入 12-18，整体错位一天。
+        _hist = snap.get('shares_history') or {}
+        prev_keys = sorted([d for d in set(list(ex.keys()) + list(_hist.keys())) if d < target])
+        prev_key = prev_keys[-1] if prev_keys else None
+        prev_ref = (_hist.get(prev_key) or {}) or (ex.get(prev_key) or {})
         common = [k for k in today if k in prev_ref and prev_ref[k]]
         same = [k for k in common if abs(today[k] - prev_ref[k]) < 1e-6]
         is_t_minus_1 = bool(common) and len(same) / len(common) >= 0.8
         if is_t_minus_1:
-            tgt = prev_keys[-1]
+            tgt = prev_key or target
             ex.setdefault(tgt, {})
             for k, v in today.items():
                 if not ex[tgt].get(k):
@@ -327,6 +402,18 @@ def main():
         # 沪市用上交所官方值校正当日
         try:
             sse = fetch_sse_day(to_hyphen(target))
+            if sse:
+                # 【2026-12-21 新增·接口回显校验】上交所当日报表未发布时，接口会直接回显
+                # 上一交易日数据而不是返回空。若原样按当日落盘，就会把旧值打上今日标签
+                # （2026-12-18 份额错位一天正是此因）。与上一交易日存档吻合率 >= 90%
+                # 即判定为未日切，本次不写入当日，留给次日 OCR/T+1 回补。
+                _ref = prev_ref or {}
+                _cm = [k for k in sse if _ref.get(k)]
+                _sm = [k for k in _cm if abs(float(sse[k]) - float(_ref[k])) < 1e-6]
+                if _cm and len(_sm) / len(_cm) >= 0.9:
+                    print('[WARN] 上交所接口未切换到 %s（%d/%d 只与 %s 完全一致，属回显上一交易日），本次不写入当日'
+                          % (target, len(_sm), len(_cm), prev_key))
+                    sse = {}
             if sse:
                 ex.setdefault(target, {})
                 ex[target].update({k: v for k, v in sse.items() if k in codes})

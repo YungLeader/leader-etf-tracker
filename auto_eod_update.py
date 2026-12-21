@@ -1034,6 +1034,23 @@ def main():
     # 自动将今日全部标的的最新份额记录追加到 shares_history（core 20 只 + 观察池，供宽基矩阵按大类聚合）
     sh_hist = snapshot.get('shares_history', {})
 
+    # 【2026-12-21 新增·T+1 份额回补】上交所官方报表对当日份额存在发布延迟：
+    # 12-17 当日 15:35 抓取时报表尚未发布，导致该日沪市份额为空、整日净流出行被置空。
+    # 现改为每次更新前先用官方报表核对最近 3 个交易日，缺则补、错则纠；
+    # shares_override 中的人工核定值优先级最高，不会被覆盖。
+    try:
+        from exchange_shares import reconcile_recent as _reconcile
+        _recon = _reconcile(snapshot, days=3)
+        sh_hist = snapshot.get('shares_history', {})
+        if _recon['filled'] or _recon['fixed']:
+            print(f"[份额] T+1 回补 补齐 {list(_recon['filled'])} 纠正 {list(_recon['fixed'])}")
+        if _recon['no_official']:
+            print(f"[WARN] 官方报表仍未发布（{','.join(_recon['no_official'])}），待下次回补")
+        if _recon['fetch_error']:
+            print(f"[WARN] 官方报表抓取失败：{_recon['fetch_error']}")
+    except Exception as _e:
+        print(f"[WARN] T+1 份额回补失败: {_e}")
+
     # 【2026-12-16 修正·份额口径归一】行情接口（腾讯第72字段 / 东财 f84）在收盘后返回的
     # 仍是「上一交易日」份额——已用上交所官方报表交叉验证：12-16 接口值 250.0627/599.3239
     # 与 12-15 官方值完全一致（17 只全中）。因此直接把接口值打上今日标签等于制造假数据。
@@ -1046,6 +1063,18 @@ def main():
     except Exception as _e:
         _sse_today = {}
         print(f"[WARN] 上交所官方当日份额获取失败: {_e}")
+    # 【2026-12-21 新增·接口回显校验】上交所当日报表未发布时接口会直接回显上一交易日
+    # 数据（不是返回空），若原样按当日落盘就把旧值打上今日标签——12-18 份额整体错位
+    # 一天正是此因。与上一交易日存档吻合率 >= 90% 即判定未日切，今日留空待 T+1 回补。
+    if _sse_today:
+        _ref_days = sorted([d for d in sh_hist.keys() if d < today_str])
+        if _ref_days:
+            _ref_sh = sh_hist.get(_ref_days[-1]) or {}
+            _cm = [c for c in _sse_today if _ref_sh.get(c)]
+            _sm = [c for c in _cm if abs(float(_sse_today[c]) - float(_ref_sh[c])) < 1e-6]
+            if _cm and len(_sm) / len(_cm) >= 0.9:
+                print(f"[WARN] 上交所接口未切换到 {today_dash}（{len(_sm)}/{len(_cm)} 只与 {_ref_days[-1]} 完全一致，属回显上一交易日），今日沪市份额留空，待 T+1 回补")
+                _sse_today = {}
     if _sse_today:
         _fixed = 0
         for it in items:

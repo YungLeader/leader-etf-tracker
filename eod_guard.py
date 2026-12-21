@@ -98,6 +98,26 @@ def read_widebase():
 ZERO_EPS = 1e-9
 
 
+def read_share_coverage(days=3):
+    """返回最近 days 个交易日的份额覆盖度 [(日期, 代码数, 在册总数)]。
+    用于发现「份额源未日更」：12-17 上交所官方报表未发布时该日沪市整片为空，
+    前端会显示为份额源未日更、净流入整行缺失。"""
+    p = os.path.join(DATA, "snapshot.js")
+    if not os.path.exists(p):
+        return []
+    txt = open(p, encoding="utf-8").read()
+    m = re.search(r"window\.SNAPSHOT\s*=\s*(\{.*\})\s*;?\s*$", txt, re.S)
+    if not m:
+        return []
+    try:
+        snap = json.loads(m.group(1))
+        hist = snap.get("shares_history") or {}
+        total = len(snap.get("items") or []) or 26
+        return [(d, len(hist.get(d) or {}), total) for d in sorted(hist.keys())[-days:]]
+    except Exception:
+        return []
+
+
 def check(today_compact, today_dash, fh):
     """返回 (ok: bool, details: dict)"""
     snap_d = read_snapshot_trade_date()
@@ -147,10 +167,18 @@ def check(today_compact, today_dash, fh):
                 if wb_zero_cols:
                     warnings.append(f"净流入列连续3日恒为0 {'/'.join(wb_zero_cols)}（疑似数据源未更新）")
 
+    # 【2026-12-21 新增·份额覆盖度】最近 3 个交易日中若某日份额覆盖不足在册标的 80%，
+    # 说明该日份额源未日更（12-17 上交所报表未按时发布即为此类），需提示待 T+1 回补。
+    cov = read_share_coverage(3)
+    short_days = [(d, n, t) for (d, n, t) in cov if t and n < t * 0.8]
+    if short_days:
+        warnings.append("份额覆盖不足：" + "、".join(f"{d} 仅 {n}/{t} 只" for d, n, t in short_days))
+
     details.update({
         "widebase_latest": wb_latest,
         "widebase_null_cols": wb_nulls,
         "widebase_zero_streak_cols": wb_zero_cols,
+        "share_coverage": cov,
         "warnings": warnings,
     })
 
