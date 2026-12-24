@@ -40,12 +40,17 @@ SUSPECT_RATIO = 0.05        # 单日份额变动超过基准 5%（=50 倍量）�
 UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36'
 
 
+_LOCAL_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+
 def _get(url, referer=None, timeout=20):
     req = urllib.request.Request(url)
     req.add_header('User-Agent', UA)
     if referer:
         req.add_header('Referer', referer)
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+    # 国内数据源（东财 push2 / 上交所）统一直连：走系统/本地代理会出现 502 或
+    # Remote end closed，导致份额抓取整批失败（2026-12-24 定位）。
+    with _LOCAL_OPENER.open(req, timeout=timeout) as r:
         return r.read().decode('utf-8', 'ignore')
 
 

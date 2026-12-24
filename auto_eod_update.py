@@ -150,7 +150,7 @@ def fetch_daily_closes(tcode, datalen=400):
     req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
     out = {}
     try:
-        with urllib.request.urlopen(req, timeout=8) as resp:
+        with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(req, timeout=10) as resp:
             raw = json.loads(resp.read().decode('gbk'))
         for x in raw:
             d = str(x.get('day', ''))[:10].replace('-', '')
@@ -1058,6 +1058,7 @@ def main():
     # 与 12-15 官方值完全一致（17 只全中）。因此直接把接口值打上今日标签等于制造假数据。
     # 现改为：① 沪市取上交所官方当日报表真值写入今日；② 深市无当日官方源，接口值按
     # T-1 口径归入上一交易日，今日留空；③ 两者都拿不到即留空，绝不沿用/推算。
+    _api_raw = {it['code']: it.get('shares_yi', 0.0) for it in items if it.get('shares_yi', 0) > 0}
     try:
         sys.path.insert(0, REPO_DIR)
         from exchange_shares import fetch_sse_day as _fetch_sse_day
@@ -1089,22 +1090,45 @@ def main():
         print(f"[WARN] 上交所 {today_dash} 官方份额暂未发布，沪市今日份额留空")
 
     _prev_dates_all = sorted([d for d in sh_hist.keys() if d < today_str])
+    # 【2026-12-24 修正·深市 T-1 归位 bug】旧逻辑遇到上一交易日已有深市值即 continue，
+    # 使当日抓到的「T-1 真值」被整批丢弃，深市份额长期停在更早一天的值上
+    # （12-21 创业板指 0.00、12-23 部分列 0.00 即此因）。现改为：先用沪市官方报表判定
+    # 接口口径——接口沪市值与官方当日真值吻合即接口已切当日，深市值可当日落地；否则按
+    # T-1 口径写入上一交易日，且旧值与新值不一致时以新值（真值）为准。
+    _api_is_today = False
+    if _sse_today and _api_raw:
+        _cmp_codes = [c for c in _sse_today if not c.startswith('159') and _api_raw.get(c)]
+        if _cmp_codes:
+            _hit = sum(1 for c in _cmp_codes if abs(float(_sse_today[c]) - float(_api_raw[c])) < 1e-4)
+            _api_is_today = (_hit / len(_cmp_codes)) >= 0.5
+            print(f"[份额] 接口口径判定：沪市 {_hit}/{len(_cmp_codes)} 与官方当日一致 → 接口为{'当日' if _api_is_today else 'T-1'}口径")
     _prev_key = _prev_dates_all[-1] if _prev_dates_all else None
-    if _prev_key:
-        _sz_fill = {}
+    if _api_is_today:
+        for it in items:
+            if it['code'].startswith('159') and _api_raw.get(it['code']):
+                it['shares_yi'] = round(float(_api_raw[it['code']]), 4)
+                it['shares_src'] = 'api_today'
+        print("[份额] 接口已切当日口径，深市按接口当日真值落地")
+    elif _prev_key:
+        _prev_row = dict(sh_hist.get(_prev_key) or {})
+        _n_new = _n_fix = 0
         for it in items:
             _c = it['code']
             if not _c.startswith('159'):
                 continue
-            if _c in (sh_hist.get(_prev_key) or {}):
+            _v = round(float(_api_raw.get(_c) or 0), 4)
+            if _v <= 0:
                 continue
-            if it.get('shares_yi', 0) > 0:
-                _sz_fill[_c] = round(it['shares_yi'], 4)
-        if _sz_fill:
-            _mp = dict(sh_hist.get(_prev_key) or {})
-            _mp.update(_sz_fill)
-            sh_hist[_prev_key] = _mp
-            print(f"[份额] 深市 {len(_sz_fill)} 只按接口 T-1 口径归入 {_prev_key}（非今日）")
+            _old = _prev_row.get(_c)
+            if _old is None:
+                _prev_row[_c] = _v
+                _n_new += 1
+            elif abs(float(_old) - _v) > 1e-4:
+                _prev_row[_c] = _v
+                _n_fix += 1
+        if _n_new or _n_fix:
+            sh_hist[_prev_key] = _prev_row
+            print(f"[份额] 深市按接口 T-1 口径归入 {_prev_key}：补 {_n_new} 只、纠正 {_n_fix} 只（非今日）")
 
     # 【2026-12-16 新增·份额核定值通道】交易所官方报表（沪市）或人工核实的问财数据
     # （深市）以 shares_override[日期][代码] 形式落库后，此处优先采用，保证当日份额
@@ -1124,7 +1148,7 @@ def main():
     for it in items:
         c = it['code']
         s_yi = it.get('shares_yi', 0.0)
-        if c.startswith('159') and it.get('shares_src') != 'override':
+        if c.startswith('159') and it.get('shares_src') not in ('override', 'api_today'):
             continue  # 深市当日无官方/核定真值，留空，等 T+1 接口值归位或人工核定
         if s_yi > 0:
             if it.get('group') == 'core':
