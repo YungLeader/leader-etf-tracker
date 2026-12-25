@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-24 16:30:57",
-  "trade_date": "20261224",
+  "generated_at": "2026-12-25 15:35:19",
+  "trade_date": "20261225",
   "unit": "亿元",
   "columns": [
     {
@@ -38,7 +38,7 @@
   ],
   "rows": [
     {
-      "date": "20261224",
+      "date": "20261225",
       "stale": true,
       "hs300": null,
       "csi1000": null,
@@ -49,6 +49,19 @@
       "sse50": null,
       "other": null,
       "total": null
+    },
+    {
+      "date": "20261224",
+      "stale": false,
+      "hs300": 31.48,
+      "csi1000": 12.77,
+      "csi500": -8.95,
+      "star50": 63.21,
+      "csia500": -1.4,
+      "chinext": 0.29,
+      "sse50": -1.25,
+      "other": -0.18,
+      "total": 95.97
     },
     {
       "date": "20261223",
@@ -3665,7 +3678,7 @@
       "total": -88.86
     }
   ],
-  "count": 279,
+  "count": 280,
   "column_start": {
     "hs300": "20251104",
     "csi1000": "20251104",

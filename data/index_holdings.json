@@ -1,12 +1,12 @@
 {
-  "asof": "20261224",
+  "asof": "20261225",
   "basis": "total_mktcap",
   "source": "qt.gtimg.cn",
-  "base_date": "20261023",
+  "base_date": "20261026",
   "all_a": {
     "code": "sh000985",
     "name": "中证全指",
-    "float_mktcap": 856124.6
+    "float_mktcap": 846557.5
   },
   "ratio_26": 1.637,
   "ratio_top4": 0.691,
@@ -15,56 +15,56 @@
       "name": "创业板指",
       "code": "sz399006",
       "etf_count": 2,
-      "etf_mktcap": 1682.5,
-      "index_mktcap": 138407.8,
-      "close": 2238.04,
-      "ratio": 1.216,
-      "ratio_2m": 0.631,
-      "chg_bp": 58.5
+      "etf_mktcap": 1646.3,
+      "index_mktcap": 134411.7,
+      "close": 2189.33,
+      "ratio": 1.225,
+      "ratio_2m": 0.65,
+      "chg_bp": 57.5
     },
     {
       "name": "沪深300",
       "code": "sh000300",
       "etf_count": 6,
-      "etf_mktcap": 6173.0,
-      "index_mktcap": 516138.5,
-      "close": 3929.5,
-      "ratio": 1.196,
-      "ratio_2m": 0.629,
-      "chg_bp": 56.7
+      "etf_mktcap": 6168.1,
+      "index_mktcap": 514915.3,
+      "close": 3902.84,
+      "ratio": 1.198,
+      "ratio_2m": 0.665,
+      "chg_bp": 53.2
     },
     {
       "name": "中证1000",
       "code": "sh000852",
       "etf_count": 4,
-      "etf_mktcap": 1082.6,
-      "index_mktcap": 118128.9,
-      "close": 6064.37,
-      "ratio": 0.916,
-      "ratio_2m": 0.371,
-      "chg_bp": 54.6
+      "etf_mktcap": 1072.8,
+      "index_mktcap": 115584.8,
+      "close": 5930.48,
+      "ratio": 0.928,
+      "ratio_2m": 0.374,
+      "chg_bp": 55.4
     },
     {
       "name": "中证500",
       "code": "sh000905",
       "etf_count": 3,
-      "etf_mktcap": 1271.5,
-      "index_mktcap": 139569.7,
-      "close": 6411.65,
-      "ratio": 0.911,
-      "ratio_2m": 0.435,
-      "chg_bp": 47.6
+      "etf_mktcap": 1246.3,
+      "index_mktcap": 137834.7,
+      "close": 6317.77,
+      "ratio": 0.904,
+      "ratio_2m": 0.422,
+      "chg_bp": 48.2
     },
     {
       "name": "上证50",
       "code": "sh000016",
       "etf_count": 1,
-      "etf_mktcap": 760.6,
-      "index_mktcap": 233926.8,
-      "close": 2759.22,
-      "ratio": 0.325,
-      "ratio_2m": 0.157,
-      "chg_bp": 16.8
+      "etf_mktcap": 758.3,
+      "index_mktcap": 234875.1,
+      "close": 2751.7,
+      "ratio": 0.323,
+      "ratio_2m": 0.152,
+      "chg_bp": 17.1
     }
   ]
 }
