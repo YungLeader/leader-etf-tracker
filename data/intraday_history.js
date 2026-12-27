@@ -1,5 +1,5 @@
 window.INTRADAY_HISTORY = {
-  "generated_at": "2026-12-27 14:00:02",
+  "generated_at": "2026-12-27 14:01:16",
   "keep_days": 20,
   "dates": [
     "2026-12-08",
