@@ -1,5 +1,5 @@
 window.INTRADAY_HISTORY = {
-  "generated_at": "2026-12-28 11:30:30",
+  "generated_at": "2026-12-28 13:00:17",
   "keep_days": 20,
   "dates": [
     "2026-12-09",
@@ -28910,7 +28910,7 @@ window.INTRADAY_HISTORY = {
         3558.653,
         3557.932,
         3558.102,
-        3554.199
+        3554.363
       ],
       "cy_points": [
         2183.125,
@@ -29032,7 +29032,7 @@ window.INTRADAY_HISTORY = {
         2204.686,
         2201.636,
         2201.401,
-        2199.297
+        2199.777
       ],
       "prev_close_cy": 2177.174,
       "scope_20": {
