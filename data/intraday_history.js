@@ -1,5 +1,5 @@
 window.INTRADAY_HISTORY = {
-  "generated_at": "2026-12-29 09:32:09",
+  "generated_at": "2026-12-29 09:33:21",
   "keep_days": 20,
   "dates": [
     "2026-12-10",
@@ -28670,54 +28670,72 @@ window.INTRADAY_HISTORY = {
       "prev_close": 3554.26,
       "times": [
         "09:30",
-        "09:31"
+        "09:31",
+        "09:32",
+        "09:33"
       ],
       "sh_points": [
         3560.925,
-        3561.403
+        3561.381,
+        3557.063,
+        3556.915
       ],
       "cy_points": [
         2205.236,
-        2205.705
+        2205.716,
+        2201.708,
+        2200.629
       ],
       "prev_close_cy": 2201.019,
       "scope_20": {
         "count": 20,
-        "total_today_amount": 9.18,
+        "total_today_amount": 13.04,
         "total_avg20_amount": 507.85,
-        "ratio": 0.02,
+        "ratio": 0.03,
         "peak_time": "09:30",
         "peak_amount": 6.39,
         "min_amount": [
           6.39,
-          2.79
+          3.58,
+          2.92,
+          0.15
         ],
         "cum_amount": [
           6.39,
-          9.18
+          9.97,
+          12.89,
+          13.04
         ],
         "base_cum_amount": [
+          126.96,
           253.93,
+          380.89,
           507.85
         ]
       },
       "scope_26": {
         "count": 26,
-        "total_today_amount": 12.15,
+        "total_today_amount": 17.17,
         "total_avg20_amount": 677.82,
-        "ratio": 0.02,
+        "ratio": 0.03,
         "peak_time": "09:30",
         "peak_amount": 8.02,
         "min_amount": [
           8.02,
-          4.13
+          4.92,
+          3.81,
+          0.42
         ],
         "cum_amount": [
           8.02,
-          12.15
+          12.94,
+          16.75,
+          17.17
         ],
         "base_cum_amount": [
+          169.46,
           338.91,
+          508.37,
           677.82
         ]
       }
