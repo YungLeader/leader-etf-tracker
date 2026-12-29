@@ -1,5 +1,5 @@
 window.WIDEBASE_NETFLOW = {
-  "generated_at": "2026-12-29 15:35:19",
+  "generated_at": "2026-12-29 15:40:19",
   "trade_date": "20261229",
   "unit": "亿元",
   "columns": [
