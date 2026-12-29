@@ -1,5 +1,5 @@
 window.INTRADAY_HISTORY = {
-  "generated_at": "2026-12-29 14:44:22",
+  "generated_at": "2026-12-29 14:45:43",
   "keep_days": 20,
   "dates": [
     "2026-12-10",
@@ -29118,7 +29118,7 @@ window.INTRADAY_HISTORY = {
         3562.258,
         3562.465,
         3562.865,
-        3562.671
+        3563.005
       ],
       "cy_points": [
         2205.236,
@@ -29349,7 +29349,7 @@ window.INTRADAY_HISTORY = {
       "prev_close_cy": 2201.019,
       "scope_20": {
         "count": 20,
-        "total_today_amount": 265.61,
+        "total_today_amount": 265.73,
         "total_avg20_amount": 507.85,
         "ratio": 0.52,
         "peak_time": "09:30",
@@ -29574,11 +29574,11 @@ window.INTRADAY_HISTORY = {
           1.03,
           0.75,
           1.0,
-          0.73,
-          1.39,
-          0.63,
-          0.59,
-          0.54
+          0.78,
+          1.49,
+          0.7,
+          0.52,
+          0.51
         ],
         "cum_amount": [
           6.39,
@@ -29800,11 +29800,11 @@ window.INTRADAY_HISTORY = {
           259.98,
           260.73,
           261.73,
-          262.46,
-          263.85,
-          264.48,
-          265.07,
-          265.61
+          262.51,
+          264.0,
+          264.7,
+          265.22,
+          265.73
         ],
         "base_cum_amount": [
           2.27,
@@ -30035,9 +30035,9 @@ window.INTRADAY_HISTORY = {
       },
       "scope_26": {
         "count": 26,
-        "total_today_amount": 389.9,
+        "total_today_amount": 389.18,
         "total_avg20_amount": 677.82,
-        "ratio": 0.58,
+        "ratio": 0.57,
         "peak_time": "09:30",
         "peak_amount": 8.02,
         "min_amount": [
@@ -30260,11 +30260,11 @@ window.INTRADAY_HISTORY = {
           1.48,
           0.85,
           1.64,
-          1.29,
-          1.83,
-          1.28,
-          0.84,
-          0.7
+          1.34,
+          1.81,
+          0.76,
+          0.64,
+          0.67
         ],
         "cum_amount": [
           8.02,
@@ -30486,11 +30486,11 @@ window.INTRADAY_HISTORY = {
           381.47,
           382.32,
           383.96,
-          385.25,
-          387.08,
-          388.36,
-          389.2,
-          389.9
+          385.3,
+          387.11,
+          387.87,
+          388.51,
+          389.18
         ],
         "base_cum_amount": [
           3.03,
