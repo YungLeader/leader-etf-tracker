@@ -243,7 +243,7 @@ window.INTRADAY_MIN = {
     3562.217,
     3561.966,
     3561.086,
-    3561.489
+    3562.139
   ],
   "cy_points": [
     2205.236,
@@ -365,12 +365,12 @@ window.INTRADAY_MIN = {
     2218.235,
     2217.065,
     2216.35,
-    2216.35
+    2216.868
   ],
   "prev_close_cy": 2201.019,
   "scope_20": {
     "count": 20,
-    "total_today_amount": 186.65,
+    "total_today_amount": 187.2,
     "total_avg20_amount": 507.85,
     "ratio": 0.37,
     "peak_time": "09:30",
@@ -495,7 +495,7 @@ window.INTRADAY_MIN = {
       1.16,
       0.73,
       0.82,
-      0.18
+      0.73
     ],
     "cum_amount": [
       6.39,
@@ -617,7 +617,7 @@ window.INTRADAY_MIN = {
       184.92,
       185.65,
       186.47,
-      186.65
+      187.2
     ],
     "base_cum_amount": [
       4.23,
@@ -744,7 +744,7 @@ window.INTRADAY_MIN = {
   },
   "scope_26": {
     "count": 26,
-    "total_today_amount": 268.63,
+    "total_today_amount": 269.47,
     "total_avg20_amount": 677.82,
     "ratio": 0.4,
     "peak_time": "09:30",
@@ -869,7 +869,7 @@ window.INTRADAY_MIN = {
       1.6,
       0.91,
       1.5,
-      0.4
+      1.24
     ],
     "cum_amount": [
       8.02,
@@ -991,7 +991,7 @@ window.INTRADAY_MIN = {
       265.82,
       266.73,
       268.23,
-      268.63
+      269.47
     ],
     "base_cum_amount": [
       5.65,
