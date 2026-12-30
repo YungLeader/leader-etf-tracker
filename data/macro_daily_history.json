@@ -5091,7 +5091,7 @@
     0.691,
     0.691,
     0.691,
-    0.691
+    0.714
   ],
   "count": 1696,
   "ratios_all26": [
@@ -6790,7 +6790,7 @@
     1.637,
     1.637,
     1.637,
-    1.637
+    1.68
   ],
   "avg_price_points": [
     16.21,
@@ -8500,11 +8500,11 @@
       "sse": "query.sse.com.cn COMMON_SSE_SJ_GPSJ_CJGK_MRGK_C, PRODUCT_CODE=01,03, NEGO_VALUE",
       "szse": "www.szse.cn 1803_sczm tab1, 证券类别=股票, ltsz"
     },
-    "last_value_yi": null,
+    "last_value_yi": 864003.86,
     "last_detail": {
       "date": "2026-12-30",
-      "sse": null,
-      "szse": null
+      "sse": 568020.69,
+      "szse": 295983.17
     }
   }
 }
