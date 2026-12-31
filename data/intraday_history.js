@@ -1,5 +1,5 @@
 window.INTRADAY_HISTORY = {
-  "generated_at": "2026-12-31 14:19:20",
+  "generated_at": "2026-12-31 14:20:33",
   "keep_days": 20,
   "dates": [
     "2026-12-12",
@@ -29070,7 +29070,7 @@ window.INTRADAY_HISTORY = {
         3613.274,
         3612.93,
         3611.745,
-        3612.102
+        3612.074
       ],
       "cy_points": [
         2189.569,
@@ -29272,12 +29272,12 @@ window.INTRADAY_HISTORY = {
         2233.592,
         2233.043,
         2230.694,
-        2230.773
+        2229.881
       ],
       "prev_close_cy": 2188.266,
       "scope_20": {
         "count": 20,
-        "total_today_amount": 378.39,
+        "total_today_amount": 380.68,
         "total_avg20_amount": 474.8,
         "ratio": 0.8,
         "peak_time": "10:45",
@@ -29481,8 +29481,8 @@ window.INTRADAY_HISTORY = {
           3.51,
           2.62,
           2.3,
-          1.16,
-          0.06
+          1.73,
+          1.78
         ],
         "cum_amount": [
           5.42,
@@ -29683,8 +29683,8 @@ window.INTRADAY_HISTORY = {
           372.25,
           374.87,
           377.17,
-          378.33,
-          378.39
+          378.9,
+          380.68
         ],
         "base_cum_amount": [
           2.37,
@@ -29891,9 +29891,9 @@ window.INTRADAY_HISTORY = {
       },
       "scope_26": {
         "count": 26,
-        "total_today_amount": 513.12,
+        "total_today_amount": 516.29,
         "total_avg20_amount": 638.55,
-        "ratio": 0.8,
+        "ratio": 0.81,
         "peak_time": "10:45",
         "peak_amount": 8.14,
         "min_amount": [
@@ -30095,8 +30095,8 @@ window.INTRADAY_HISTORY = {
           4.17,
           3.07,
           3.01,
-          1.55,
-          0.07
+          2.14,
+          2.65
         ],
         "cum_amount": [
           6.61,
@@ -30297,8 +30297,8 @@ window.INTRADAY_HISTORY = {
           505.42,
           508.49,
           511.5,
-          513.05,
-          513.12
+          513.64,
+          516.29
         ],
         "base_cum_amount": [
           3.19,
