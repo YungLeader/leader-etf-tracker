@@ -1,5 +1,5 @@
 window.INTRADAY_HISTORY = {
-  "generated_at": "2026-12-31 14:57:58",
+  "generated_at": "2026-12-31 14:59:10",
   "keep_days": 20,
   "dates": [
     "2026-12-12",
@@ -29382,15 +29382,15 @@ window.INTRADAY_HISTORY = {
         2227.915,
         2227.592,
         2227.88,
-        2228.465,
-        2228.465
+        2228.07,
+        2227.704
       ],
       "prev_close_cy": 2188.266,
       "scope_20": {
         "count": 20,
-        "total_today_amount": 579.42,
+        "total_today_amount": 582.69,
         "total_avg20_amount": 474.8,
-        "ratio": 1.22,
+        "ratio": 1.23,
         "peak_time": "14:52",
         "peak_amount": 21.48,
         "min_amount": [
@@ -29629,8 +29629,8 @@ window.INTRADAY_HISTORY = {
           21.48,
           18.94,
           16.37,
-          9.68,
-          3.39
+          10.94,
+          5.4
         ],
         "cum_amount": [
           5.42,
@@ -29868,8 +29868,8 @@ window.INTRADAY_HISTORY = {
           531.04,
           549.98,
           566.35,
-          576.03,
-          579.42
+          577.29,
+          582.69
         ],
         "base_cum_amount": [
           1.99,
@@ -30113,7 +30113,7 @@ window.INTRADAY_HISTORY = {
       },
       "scope_26": {
         "count": 26,
-        "total_today_amount": 734.2,
+        "total_today_amount": 737.5,
         "total_avg20_amount": 638.55,
         "ratio": 1.15,
         "peak_time": "14:52",
@@ -30354,8 +30354,8 @@ window.INTRADAY_HISTORY = {
           21.84,
           19.56,
           17.14,
-          10.16,
-          3.89
+          11.43,
+          5.92
         ],
         "cum_amount": [
           6.61,
@@ -30593,8 +30593,8 @@ window.INTRADAY_HISTORY = {
           683.45,
           703.01,
           720.15,
-          730.31,
-          734.2
+          731.58,
+          737.5
         ],
         "base_cum_amount": [
           2.68,
