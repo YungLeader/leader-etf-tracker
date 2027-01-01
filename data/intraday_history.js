@@ -1,5 +1,5 @@
 window.INTRADAY_HISTORY = {
-  "generated_at": "2027-01-01 15:34:13",
+  "generated_at": "2027-01-01 15:35:38",
   "keep_days": 20,
   "dates": [
     "2026-12-13",
@@ -30800,7 +30800,7 @@ window.INTRADAY_HISTORY = {
     },
     "2027-01-01": {
       "date": "2027-01-01",
-      "prev_close": 3578.37,
+      "prev_close": 3583.81,
       "times": [
         "09:30"
       ],
@@ -30814,7 +30814,7 @@ window.INTRADAY_HISTORY = {
       "scope_20": {
         "count": 20,
         "total_today_amount": 0.0,
-        "total_avg20_amount": 466.74,
+        "total_avg20_amount": 468.71,
         "ratio": 0.0,
         "peak_time": "09:30",
         "peak_amount": 0.0,
@@ -30825,13 +30825,13 @@ window.INTRADAY_HISTORY = {
           0.0
         ],
         "base_cum_amount": [
-          1.96
+          1.97
         ]
       },
       "scope_26": {
         "count": 26,
         "total_today_amount": 0.0,
-        "total_avg20_amount": 624.79,
+        "total_avg20_amount": 624.85,
         "ratio": 0.0,
         "peak_time": "09:30",
         "peak_amount": 0.0,
