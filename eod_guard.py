@@ -246,6 +246,18 @@ def main():
             log("  非交易日（周末），跳过核验", fh)
             return 0
 
+        # 法定节假日守卫：原先只挡周末，元旦等休市日会误判「应为当日」并触发重跑，
+        # 放大非交易日污染（2027-01-01 事故）。
+        if not force:
+            try:
+                import trade_calendar
+                _is_td, _why = trade_calendar.is_trade_day(today_compact)
+            except Exception as _e:
+                _is_td, _why = True, f'交易日历模块不可用({type(_e).__name__})，保守按交易日处理'
+            if not _is_td:
+                log(f"  非交易日（{_why}），跳过核验", fh)
+                return 0
+
         log(f"  目标日期: {today_dash} ({today_compact})", fh)
         ok, details = check(today_compact, today_dash, fh)
 

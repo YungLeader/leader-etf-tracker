@@ -957,6 +957,18 @@ def main():
     today_dash = now.strftime('%Y-%m-%d')
     
     print(f"[{now_str}] 🚀 开始执行国家队 ETF 自动化更新管线 (终极硬化版)...")
+
+    # 非交易日守卫：元旦等法定节假日 cron 仍会触发（crontab 只排除了周末），
+    # 原逻辑会在休市日追加一行与上一交易日完全相同的假份额、并把 trade_date
+    # 改成休市日、macro 追加平推点，违反「禁止平推假值」红线（2027-01-01 事故）。
+    try:
+        import trade_calendar
+        _is_td, _why = trade_calendar.is_trade_day(today_str)
+    except Exception as _e:
+        _is_td, _why = True, f'交易日历模块不可用({type(_e).__name__})，保守按交易日处理'
+    if not _is_td:
+        print(f"[SKIP] {today_dash} {_why}，非交易日不更新看板数据，退出。")
+        return
     
     if not os.path.exists(SNAPSHOT_PATH):
         print(f"[ERROR] 未找到快照文件: {SNAPSHOT_PATH}")
@@ -1306,12 +1318,29 @@ def main():
         if has_changes:
             msg = f"auto: daily EOD update {today_dash} with dual-scope intraday minute and macro data"
             subprocess.run(['git', 'commit', '-m', msg], cwd=REPO_DIR, check=True)
-            push_cmd = ['git']
+            # 推送策略：HTTP/1.1 直连优先 → 代理 → 再直连重试。
+            # 2027-01-01 定位：HTTP/2 到 github.com 会被中断（Empty reply），
+            # 且代理 2080 重启后未自启，原逻辑只在代理存活时才带 -c http.proxy，
+            # 结果 push 连续两天 exit 128、线上数据卡在 12-31。
+            base_cmd = ['git', '-c', 'http.version=HTTP/1.1', '-c', 'http.postBuffer=524288000']
+            attempts = [base_cmd + ['push', 'origin', 'main']]
             if PROXY_OK:
-                push_cmd += ['-c', f'http.proxy={PROXY_URL}', '-c', f'https.proxy={PROXY_URL}']
-            push_cmd += ['push', 'origin', 'main']
-            subprocess.run(push_cmd, cwd=REPO_DIR, env=env, check=True)
-            print("🚀 GitHub Pages 远程代码库推送成功！")
+                attempts.append(base_cmd + ['-c', f'http.proxy={PROXY_URL}',
+                                            '-c', f'https.proxy={PROXY_URL}',
+                                            'push', 'origin', 'main'])
+            attempts.append(base_cmd + ['push', 'origin', 'main'])
+            pushed = False
+            for _i, _cmd in enumerate(attempts, 1):
+                _r = subprocess.run(_cmd, cwd=REPO_DIR, env=env, capture_output=True, text=True)
+                if _r.returncode == 0:
+                    pushed = True
+                    break
+                print(f"  [WARN] 推送第 {_i} 次失败: {(_r.stderr or '').strip()[-200:]}")
+                time.sleep(3)
+            if pushed:
+                print("🚀 GitHub Pages 远程代码库推送成功！")
+            else:
+                print("[ERROR] 推送全部尝试失败，本地已落盘，待下次运行或人工补推")
         else:
             print("ℹ️ data/ 与 index.html 无实际变更，跳过提交。")
     except Exception as e:
